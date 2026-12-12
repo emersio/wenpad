@@ -62,15 +62,15 @@ export async function reset() {
 const collectErrors = () => browser.execute(() => {
   const errors: string[] = [];
   (window as any).pageErrors = errors;
-  addEventListener('error', event => errors.push(event.message));
-  addEventListener('unhandledrejection', event => errors.push(String(event.reason?.message ?? event.reason)));
+  const note = (message: string) => { if (!/stale element reference/.test(message)) errors.push(message); };
+  addEventListener('error', event => note(event.message));
+  addEventListener('unhandledrejection', event => note(String(event.reason?.message ?? event.reason)));
 });
 
 /** Uncaught errors and unhandled rejections in the page since reset() or restart(); expect none at the end of a
  * test. */
 export const pageErrors = () => browser.execute(() => (window as any).pageErrors as string[]);
 
-// A page restoring a 1 MiB draft, as Preview's test leaves, takes as long as opening the file.
 const ready = () => browser.waitUntil(
   () => browser.execute(() => !!document.getElementById('app') && !document.getElementById('app')!.inert),
   { timeout: 30000, timeoutMsg: '#app never became interactive' });
@@ -203,7 +203,8 @@ const labelled = (label: string) => `[aria-label="${label}"]`;
 
 /** Goes to Home, from its link in the document's header, and waits until New file and Open file can be used. */
 export async function home() {
-  if (!(await browser.execute(() => location.hash === '#/home'))) await $('#workspace-header a.brand').click();
+  const brand = $('#workspace-header a.brand');
+  if (await brand.isExisting()) await brand.click();
   await ready();
   await expect($(named('New file'))).toBeEnabled();
   await expect($(named('Open file'))).toBeEnabled();

@@ -1,6 +1,6 @@
 import { basename, join } from 'node:path';
 import { $, $$, browser, expect } from '@wdio/globals';
-import { folder, home, offer, openFile, openFolder, pageErrors, reset } from './kit';
+import { command, folder, home, offer, openFile, openFolder, pageErrors, reset } from './kit';
 
 const dot = [...Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64')];
@@ -60,5 +60,9 @@ describe('preview', () => {
     await showPreview();
     await browser.waitUntil(() => edited('#editor [data-readable]'),
       { ...within, timeoutMsg: 'Preview never showed the file' });
+
+    await command('Close file');
+    await $('button=Discard changes').click();
+    await expect($('button=Open file')).toBeEnabled();
   });
 });
