@@ -68,12 +68,23 @@ pub fn colour_frame(window: &tauri::WebviewWindow, dark: bool, background: &str,
 pub fn colour_frame(_window: &tauri::WebviewWindow, _dark: bool, _background: &str, _text: &str) {}
 
 /// Linux: WebKitGTK starts with spellcheck off. On, in the user's languages, it serves the Spellcheck
-/// preference as a browser's spellchecker does.
+/// preference as a browser's spellchecker does. WebKitGTK also asks the app before a page reads the
+/// clipboard, and refuses when nobody answers; the window shows only WenPad's own page, so Edit › Paste
+/// may read it.
 #[cfg(target_os = "linux")]
 pub fn configure(window: &tauri::WebviewWindow) {
     let _ = window.with_webview(|webview| {
-        use webkit2gtk::{WebContextExt, WebViewExt};
-        let Some(context) = webview.inner().context() else {
+        use gtk::glib::object::ObjectExt;
+        use webkit2gtk::{PermissionRequestExt, WebContextExt, WebViewExt};
+        let view = webview.inner();
+        view.connect_permission_request(|_, request| {
+            let clipboard = request.type_().name() == "WebKitClipboardPermissionRequest";
+            if clipboard {
+                request.allow();
+            }
+            clipboard
+        });
+        let Some(context) = view.context() else {
             return;
         };
         let languages: Vec<String> = gtk::glib::language_names()
