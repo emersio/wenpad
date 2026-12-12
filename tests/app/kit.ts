@@ -158,8 +158,8 @@ function readClipboard() {
   return xclip('UTF8_STRING');
 }
 
-/** Puts text on the system clipboard; '' empties it. */
-function writeClipboard(text: string) {
+/** Puts text on the system clipboard; '' empties it. On Linux it goes as `target`. */
+function writeClipboard(text: string, target = 'UTF8_STRING') {
   if (process.platform === 'win32')
     powershell('$text = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('
       + `'${Buffer.from(text).toString('base64')}')); `
@@ -168,7 +168,8 @@ function writeClipboard(text: string) {
       + '{ $data.SetData($format, [IO.MemoryStream]::new([BitConverter]::GetBytes([UInt32]0))) } '
       + '[Windows.Forms.Clipboard]::SetDataObject($data, $true) } else { [Windows.Forms.Clipboard]::Clear() }');
   // xclip stays behind to serve the clipboard, holding open any output it was given.
-  else execFileSync('xclip', ['-selection', 'clipboard'], { input: text, stdio: ['pipe', 'ignore', 'ignore'] });
+  else execFileSync('xclip', ['-selection', 'clipboard', '-t', target],
+    { input: text, stdio: ['pipe', 'ignore', 'ignore'] });
 }
 
 /** Runs `test` with `text` on the system clipboard, and puts back the text that was there whether it passes or not.
@@ -177,7 +178,7 @@ export async function withClipboard(text: string, test: () => Promise<void>) {
   const kept = readClipboard();
   let failure: { error: unknown } | undefined;
   try {
-    writeClipboard(text);
+    writeClipboard(text, 'text/plain;charset=utf-8');
     await test();
   } catch (error) { failure = { error }; }
   try { writeClipboard(kept); }
