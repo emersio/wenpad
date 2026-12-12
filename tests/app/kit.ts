@@ -49,13 +49,18 @@ export function offer(...answers: (string | null)[]) {
  * from now on. */
 export async function reset() {
   // The page saves its drafts as it unloads, so the state goes once a new page has loaded.
-  await browser.refresh();
-  await ready();
-  rmSync(join(data, 'state'), { recursive: true, force: true });
-  rmSync(join(data, 'dialogs.json'), { force: true });
-  rmSync(join(data, 'opened.json'), { force: true });
-  await browser.refresh();
-  await ready();
+  await browser.setTimeout({ script: 5000 });
+  try {
+    await browser.refresh();
+    await ready();
+    rmSync(join(data, 'state'), { recursive: true, force: true });
+    rmSync(join(data, 'dialogs.json'), { force: true });
+    rmSync(join(data, 'opened.json'), { force: true });
+    await browser.refresh();
+    await ready();
+  } finally {
+    await browser.setTimeout({ script: 30000 });
+  }
   await collectErrors();
 }
 
@@ -95,8 +100,13 @@ export async function restart(...files: string[]) {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ capabilities: {} }),
   }).then(response => response.json()).then(({ value }) => value.sessionId as string);
   restarting = async () => {
-    await fetch(`${server}/session/${second}/window`, { method: 'DELETE' });
-    while (await fetch(`${server}/status`).then(() => true, () => false)) await setTimeout(100);
+    for (let attempt = 1; ; attempt++) {
+      await fetch(`${server}/session/${second}/window`, { method: 'DELETE' });
+      const until = Date.now() + 5000;
+      while (Date.now() < until && await fetch(`${server}/status`).then(() => true, () => false)) await setTimeout(100);
+      if (!(await fetch(`${server}/status`).then(() => true, () => false))) break;
+      if (attempt === 3) throw new Error('WenPad did not quit when its window was closed');
+    }
     const capabilities = { ...structuredClone(app), 'wdio:tauriServiceOptions': { appArgs: files } };
     relaunched = new launcher(service, capabilities, {});
     await relaunched.onPrepare({}, [capabilities]);

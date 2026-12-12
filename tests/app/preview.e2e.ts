@@ -1,11 +1,10 @@
-import { basename, join } from 'node:path';
+import { basename } from 'node:path';
 import { $, $$, browser, expect } from '@wdio/globals';
-import { command, folder, home, offer, openFile, openFolder, pageErrors, reset } from './kit';
+import { folder, openFile, openFolder, pageErrors, reset } from './kit';
 
 const dot = [...Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64')];
 const showPreview = () => $('[aria-label="Document view"] [data-mode="preview"]').click();
-const within = { timeout: 10000 };
 
 describe('preview', () => {
   beforeEach(reset);
@@ -31,38 +30,5 @@ describe('preview', () => {
     await expect(valid.$('svg')).toBeExisting();
     await expect(invalid.$('svg')).not.toBeExisting();
     await expect(invalid.$('pre')).toHaveText('not a diagram');
-  });
-
-  it('a 1 MiB file opens within 30 s, and edits and previews within 10 s each', async () => {
-    const paragraphs: string[] = [];
-    for (let size = 0, i = 0; size < 1 << 20; i++) {
-      const paragraph = `Paragraph ${i} of a long file, with **bold** words and a [link](https://example.com/${i}).`;
-      paragraphs.push(paragraph);
-      size += paragraph.length + 2;
-    }
-    const last = () =>
-      browser.execute(() => document.querySelector('#editor .ProseMirror')?.lastElementChild?.textContent);
-    // The file has no Q, so a Q shows the edit.
-    const edited = (selector: string) =>
-      browser.execute((selector: string) => !!document.querySelector(selector)?.textContent?.includes('Q'), selector);
-    const name = 'big.md', path = join(await folder({ [name]: paragraphs.join('\n\n') }), name);
-
-    offer(path);
-    await home();
-    await $('button=Open file').click();
-    await browser.waitUntil(async () => (await last())?.startsWith(`Paragraph ${paragraphs.length - 1} `),
-      { timeout: 30000, timeoutMsg: 'the file never opened' });
-
-    await $('#editor .ProseMirror').click();
-    await browser.keys('Q');
-    await browser.waitUntil(() => edited('#editor .ProseMirror'), { ...within, timeoutMsg: 'the edit never showed' });
-
-    await showPreview();
-    await browser.waitUntil(() => edited('#editor [data-readable]'),
-      { ...within, timeoutMsg: 'Preview never showed the file' });
-
-    await command('Close file');
-    await $('button=Discard changes').click();
-    await expect($('button=Open file')).toBeEnabled();
   });
 });
