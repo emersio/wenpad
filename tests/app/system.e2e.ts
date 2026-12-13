@@ -30,6 +30,15 @@ describe('system', () => {
     await expect($('#document-title')).toHaveText('a.md');
   });
 
+  it('Full screen fills the screen and gives the window back', async () => {
+    await openFile('a.md', 'A');
+    const fills = () => browser.execute(() => innerWidth === screen.width && innerHeight === screen.height);
+    await command('Full screen');
+    await browser.waitUntil(fills, { timeoutMsg: 'the window never went full screen' });
+    await command('Full screen');
+    await browser.waitUntil(async () => !await fills(), { timeoutMsg: 'the window never left full screen' });
+  });
+
   it('policy and feedback links, Open link and Open in mail app leave the window on WenPad', async () => {
     /** Clicks a control and expects its target handed to the system, with the window where it was and no second
      * window. */

@@ -1,38 +1,5 @@
 //! Webview settings a host app is meant to make, so the window behaves like a browser tab.
 
-/// Windows: no browser keys (F5 and Ctrl+R would reload WenPad; Linux's webview has none), and the
-/// window follows the page's full-screen requests, which WebView2 leaves to the app.
-#[cfg(windows)]
-pub fn configure(window: &tauri::WebviewWindow) {
-    let follow = window.clone();
-    let _ = window.with_webview(move |webview| unsafe {
-        use webview2_com::ContainsFullScreenElementChangedEventHandler;
-        use webview2_com::Microsoft::Web::WebView2::Win32::ICoreWebView2Settings3;
-        use windows::core::{Interface, BOOL};
-        let Ok(core) = webview.controller().CoreWebView2() else {
-            return;
-        };
-        if let Ok(settings) = core
-            .Settings()
-            .and_then(|settings| settings.cast::<ICoreWebView2Settings3>())
-        {
-            let _ = settings.SetAreBrowserAcceleratorKeysEnabled(false);
-        }
-        let mut token = Default::default();
-        let _ = core.add_ContainsFullScreenElementChanged(
-            &ContainsFullScreenElementChangedEventHandler::create(Box::new(move |sender, _| {
-                if let Some(sender) = sender {
-                    let mut full = BOOL::default();
-                    sender.ContainsFullScreenElement(&mut full)?;
-                    let _ = follow.set_fullscreen(full.as_bool());
-                }
-                Ok(())
-            })),
-            &mut token,
-        );
-    });
-}
-
 /// Windows: the frame is light or dark with WenPad, and on Windows 11 the title bar and border take
 /// its background and text colours (`#rrggbb`) instead of the system accent, as browsers' own frames
 /// do. Windows 10 ignores the colours.

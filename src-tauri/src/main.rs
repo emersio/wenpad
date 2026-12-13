@@ -714,6 +714,8 @@ fn main() {
             .min_inner_size(360.0, 480.0)
             // Edit › Paste reads the clipboard, as the browser lets it.
             .enable_clipboard_access()
+            // No browser keys: F5 and Ctrl+R would reload WenPad on Windows. Linux's webview has none.
+            .browser_accelerator_keys(false)
             // The saved theme is there before the page paints.
             .initialization_script(state::theme_script(&data))
             // Tauri's own file-drop handling stops text being dragged within the editor on Windows.
@@ -731,8 +733,9 @@ fn main() {
             });
             #[cfg(feature = "e2e")]
             let builder = builder.data_directory(data.join("webview"));
-            let window = builder.build()?;
-            webview::configure(&window);
+            let _window = builder.build()?;
+            #[cfg(target_os = "linux")]
+            webview::configure(&_window);
             Ok(())
         })
         .run(tauri::generate_context!())

@@ -266,11 +266,6 @@
 #repository-toggle[aria-expanded="false"] > [data-icon^="layout-sidebar"] {
   transform: rotate(180deg);
 }
-#workspace:fullscreen {
-  background: var(--bg);
-  width: 100%;
-  height: 100%;
-}
 #disk-change {
   display: flex;
   flex-wrap: wrap;

@@ -102,14 +102,6 @@ export function openHistory(doc: OpenDocument, controller: WenPadController) {
     if (!shown) openVersionHistory(versionKey(identity.sourceId, identity.path), use);
   }, notice);
 }
-async function fullscreen(element: HTMLElement) {
-  try {
-    if (document.fullscreenElement === element) await document.exitFullscreen();
-    else await element.requestFullscreen();
-  } catch {
-    notice('Full screen was declined. Focus mode remains available.');
-  }
-}
 /** The File, View, Tools and Help commands, in command search order; editorActions adds the rest. */
 export function workspaceCommands(host: CommandsHost): Action[] {
   const { document: doc, controller, prefs, actions, element } = host;
@@ -177,8 +169,6 @@ export function workspaceCommands(host: CommandsHost): Action[] {
     ['View', 'stats-while-typing', 'Show stats while typing',
       () => void prefs.save({ showStatsWhileTyping: prefs.value.showStatsWhileTyping !== true }),
       selected(() => prefs.value.showStatsWhileTyping === true)],
-    ['View', 'fullscreen', 'Full screen', () => void fullscreen(element),
-      selected(() => document.fullscreenElement === element)],
     ['View', 'focus', 'Focus mode', () => host.toggle('focus'), selected(() => host.focus)],
     ...(Object.keys(modeNames) as Mode[]).map((mode): Row => ['View/Mode', mode,
       modeNames[mode] + ' view', () => controller.setMode(mode),

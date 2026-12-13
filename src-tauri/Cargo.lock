@@ -5075,7 +5075,6 @@ dependencies = [
  "tauri-plugin-wdio-webdriver",
  "tokio",
  "webkit2gtk",
- "webview2-com",
  "windows",
 ]
 
