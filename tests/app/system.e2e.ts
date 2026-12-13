@@ -54,7 +54,7 @@ describe('system', () => {
     await openMainMenu();
     await handsOver(mainMenu().$('a=Privacy Policy'), 'https://wenpad.com/privacy.html');
     await handsOver(mainMenu().$('a=Terms of Service'), 'https://wenpad.com/terms.html');
-    await handsOver(mainMenu().$('button=Send feedback'), 'https://github.com/terminalis/wenpad/issues/new');
+    await handsOver(mainMenu().$('button=Send feedback'), 'https://wenpad.com/feedback/');
     await mainMenu().$('[aria-label="Close main menu"]').click();
 
     await openFile('a.md', '[Web](https://example.com/)');
