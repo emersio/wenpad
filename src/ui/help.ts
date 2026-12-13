@@ -199,6 +199,9 @@ export function gettingStarted() {
 }
 /** Every release, newest first: its name, its date and its changes. */
 const releases: [name: string, date: string, changes: string[]][] = [
+  ['WenPad 1.1.1', '13 December 2026', [
+    "On Windows, your GitHub sign-in stays on this computer and no longer roams with your Windows profile.",
+  ]],
   ['WenPad 1.1.0', '13 December 2026', [
     'Send feedback now opens wenpad.com/feedback/, which takes you to a new issue on GitHub.',
     'View › Full screen now takes the whole window full screen, and stays on when you go back to Home.',
