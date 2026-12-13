@@ -5059,6 +5059,7 @@ dependencies = [
  "git2",
  "gtk",
  "keyring",
+ "keyring-core",
  "oo7",
  "percent-encoding",
  "reqwest",

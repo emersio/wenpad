@@ -361,6 +361,16 @@ mod store {
     use super::Signed;
     use keyring::v1::Entry;
 
+    #[cfg(windows)]
+    fn entry() -> Option<Entry> {
+        Entry::store_status().as_ref().ok()?;
+        let modifiers = std::collections::HashMap::from([("persistence", "local")]);
+        let inner =
+            keyring_core::Entry::new_with_modifiers("com.wenpad", "github.com", &modifiers).ok()?;
+        Some(Entry { inner })
+    }
+
+    #[cfg(not(windows))]
     fn entry() -> Option<Entry> {
         Entry::new("com.wenpad", "github.com").ok()
     }
