@@ -1,6 +1,5 @@
 import './style.css';
 import { DevicePreferences } from './preferences';
-import { readRoute, writeRoute, type Route } from './router';
 import { focusTargets, home } from './screens/home';
 import type { Workspace } from './screens/workspace';
 import { unsaved, type DiskText, type OpenDocument } from './documents/open-document';
@@ -28,14 +27,12 @@ import {
   copyOf, documents, flushAll, newDraft, openAt, readDisk, reconcile, relocate, retain,
 } from './open-documents';
 import { createSaving } from './saving';
+type Route = { screen: 'home' } | { screen: 'editor'; id: string };
 const root = document.querySelector<HTMLElement>('#app')!;
 const prefs = new DevicePreferences();
 let workspace: Workspace | undefined,
-  current: Route = readRoute(),
-  // Startup holds navigation; a hash change meanwhile waits in pending.
-  navigating = true,
-  starting = true,
-  pending: Route | undefined;
+  current: Route = { screen: 'home' },
+  navigating = true;
 const saving = createSaving({
   workspace: () => workspace,
   settle,
@@ -147,11 +144,9 @@ async function show(route: Route, checked = false) {
   }
   window.scrollTo(0, 0);
   current = route;
-  writeRoute(route);
 }
 function navigate(route: Route, checked = false, section = '') {
   void transition(() => show(route, checked)).then(() => {
-    writeRoute(current);
     if (section && route.screen === 'editor') goToSection(route.id, section);
   });
 }
@@ -302,7 +297,6 @@ export async function compareFile(source: FolderSource, path: string, text: stri
   const doc = await load(source, path);
   if (typeof doc === 'string') return;
   await transition(() => show({ screen: 'editor', id: doc.session.id }, true));
-  writeRoute(current);
   if (workspace?.document !== doc) return;
   workspace.controller.setComparison(text, label);
 }
@@ -464,10 +458,6 @@ export async function discardChanges(doc: OpenDocument) {
   forget(doc);
   await deleteDraft(doc.session.id);
 }
-window.addEventListener('hashchange', () => {
-  if (starting) pending = readRoute();
-  else navigate(readRoute());
-});
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') void settle().then(ok => ok && flushAll());
 });
@@ -483,18 +473,12 @@ export function start(version: { extensions?: Extensions } = {}) {
     root.inert = true;
     await prefs.load();
     await loadSources().catch(() => {});
-    // The hash already holds any change made while loading.
-    pending = undefined;
     try {
-      await show(readRoute());
-    } catch (e) {
-      notice(e);
-      await show({ screen: 'home' });
+      await show(current);
     } finally {
       root.inert = false;
-      navigating = starting = false;
+      navigating = false;
     }
-    if (pending) navigate(pending);
   })();
 }
 /** Before WenPad's window closes: waits for a save under way, settles the editor and stores every open draft.

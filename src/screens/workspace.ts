@@ -138,14 +138,18 @@ export class Workspace {
       { id: 'menus-toggle', ariaExpanded: 'false' });
     attrs(menusToggle, { 'aria-controls': 'workspace-menus' });
     const header = el('header',
-      { id: 'workspace-header', className: 'workspace-header', innerHTML: brand('#/home', true) },
+      { id: 'workspace-header', className: 'workspace-header', innerHTML: brand(true) },
       el('div', { className: 'document-identity' },
         el('div', { className: 'document-title-row' }, title, favourite, detailsButton, copy)),
       el('div', { className: 'workspace-header-actions' }, history,
         el('div', { className: 'save-split' }, save),
         menusToggle));
+    header.querySelector('.brand')!.addEventListener('click', event => {
+      event.preventDefault();
+      this.actions.home();
+    });
 
-    const label = (text: string) => el('span', { className: 'panel-label', textContent: text });
+    const label =(text: string) => el('span', { className: 'panel-label', textContent: text });
     const files = Object.assign(iconButton('files', 'Files', () => this.toggle('left')),
       { id: 'documents-toggle' });
     files.prepend(icon('layout-sidebar-left-collapse'));

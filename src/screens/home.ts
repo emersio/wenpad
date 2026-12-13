@@ -210,7 +210,7 @@ export function home(prefs: DevicePreferences, rows: DraftSummary[], actions: Ho
   const { section, limit } = recent(rows, failed, folders.length > 0, prefs, actions, actionsButton);
   // Empty sections are left out rather than explained.
   const favouriteSection = starred.length ? favourites(starred, prefs, actions, actionsButton) : null;
-  const header = el('header', { className: 'home-header', innerHTML: brand('#/home')
+  const header = el('header', { className: 'home-header', innerHTML: brand()
     + '<button type="button" class="home-menu-trigger" aria-label="Main menu" title="Main menu">'
     + `${iconMarkup('menu-2')}</button>` });
   const screen = el('div', { id: 'home' }, header,

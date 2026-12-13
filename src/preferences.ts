@@ -95,7 +95,5 @@ export class DevicePreferences {
   }
   private applyTheme() {
     document.documentElement.dataset.theme = this.appearance;
-    const background = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-    document.querySelector('meta[name="theme-color"]')!.setAttribute('content', background);
   }
 }
