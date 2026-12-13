@@ -52,7 +52,7 @@ export async function reset() {
   try {
     await browser.refresh();
     await ready();
-    rmSync(join(data, 'state'), { recursive: true, force: true });
+    rmSync(join(data, 'state'), { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
     rmSync(join(data, 'dialogs.json'), { force: true });
     rmSync(join(data, 'opened.json'), { force: true });
     await browser.refresh();
