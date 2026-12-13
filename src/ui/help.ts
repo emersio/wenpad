@@ -199,6 +199,14 @@ export function gettingStarted() {
 }
 /** Every release, newest first: its name, its date and its changes. */
 const releases: [name: string, date: string, changes: string[]][] = [
+  ['WenPad 1.1.0', '13 December 2026', [
+    'Send feedback now opens wenpad.com/feedback/, which takes you to a new issue on GitHub.',
+    'View › Full screen now takes the whole window full screen, and stays on when you go back to Home.',
+    "Linked resources opens images in a folder in your system's app.",
+    'Cloning and committing refuse paths outside the folder you opened.',
+    "The workspace logo takes you straight to Home, and Home's own logo is no longer a link.",
+    "Drafts, preferences, version history and your git settings are now kept in files in WenPad's data folder.",
+  ]],
   ['WenPad 1.0.2', '12 December 2026', [
     "The Flatpak's ID is now com.wenpad.wenpad.",
   ]],

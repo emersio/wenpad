@@ -70,6 +70,16 @@
   </supports>
 
   <releases>
+    <release version="1.1.0" date="2026-12-13">
+      <description>
+        <p>Send feedback now opens wenpad.com/feedback/, which takes you to a new issue on GitHub.</p>
+        <p>View › Full screen now takes the whole window full screen, and stays on when you go back to Home.</p>
+        <p>Linked resources opens images in a folder in your system's app.</p>
+        <p>Cloning and committing refuse paths outside the folder you opened.</p>
+        <p>The workspace logo takes you straight to Home, and Home's own logo is no longer a link.</p>
+        <p>Drafts, preferences, version history and your git settings are now kept in files in WenPad's data folder.</p>
+      </description>
+    </release>
     <release version="1.0.2" date="2026-12-12">
       <description>
         <p>The Flatpak's ID is now com.wenpad.wenpad.</p>
