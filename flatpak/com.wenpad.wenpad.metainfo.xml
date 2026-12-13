@@ -40,8 +40,8 @@
   </provides>
 
   <url type="homepage">https://wenpad.com</url>
-  <url type="bugtracker">https://github.com/terminalis/wenpad/issues</url>
-  <url type="vcs-browser">https://github.com/terminalis/wenpad</url>
+  <url type="bugtracker">https://github.com/emersio/wenpad/issues</url>
+  <url type="vcs-browser">https://github.com/emersio/wenpad</url>
 
   <screenshots>
     <screenshot type="default">
