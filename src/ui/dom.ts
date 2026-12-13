@@ -1,9 +1,9 @@
 import { icon, type IconName } from './icons';
 
-export const brand = (href = '#/home', logoOnly = false) =>
-  `<a class="brand" href="${href}" aria-label="WenPad home">`
-  + '<img src="/wenpad-logo.svg" alt="" width="36" height="36">'
-  + `${logoOnly ? '' : '<strong>WenPad</strong>'}</a>`;
+/** WenPad's logo and name, or with `homeLink` its logo alone as a link that the caller takes to Home. */
+export const brand = (homeLink = false) => homeLink
+  ? '<a class="brand" href="#" aria-label="WenPad home"><img src="/wenpad-logo.svg" alt="" width="36" height="36"></a>'
+  : '<span class="brand"><img src="/wenpad-logo.svg" alt="" width="36" height="36"><strong>WenPad</strong></span>';
 
 /** Phones and small tablets, where side panels become drawers. Unit tests run without a window. */
 export const narrow = globalThis.matchMedia?.('screen and (max-width: 760px)');
@@ -173,9 +173,8 @@ export function showNotice(...children: Node[]) {
   host.replaceChildren(...children);
 }
 
-/** Copies `text` and says `done`; where the clipboard is missing or refused, says `manual` instead. */
+/** Copies `text` and says `done`; where the clipboard is refused, says `manual` instead. */
 export function copyText(text: string, done: string, manual: string) {
-  if (!navigator.clipboard) return notice(manual);
   void navigator.clipboard.writeText(text)
     .then(() => notice(done), () => notice('Clipboard access was declined. ' + manual));
 }
