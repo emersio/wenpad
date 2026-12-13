@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 // load this file again and keep the folder the launcher made, which the app was started with.
 process.env.WENPAD_E2E_DATA ??= mkdtempSync(join(tmpdir(), 'wenpad-e2e-'));
 
-export const service: TauriServiceGlobalOptions = { driverProvider: 'embedded' };
+const service: TauriServiceGlobalOptions = { driverProvider: 'embedded' };
 
 export const app: TauriCapabilities = {
   browserName: 'tauri',
@@ -33,5 +33,7 @@ export const config: WebdriverIO.Config = {
   beforeSuite: async () => { await browser.tauri.switchWindow('main'); },
   // The data folder, with the webview's profile and the folders the tests made, goes when the run ends, once the
   // webview has let go of its profile.
-  onComplete: () => { rmSync(process.env.WENPAD_E2E_DATA!, { recursive: true, force: true, maxRetries: 10 }); },
+  onComplete: () => {
+    rmSync(process.env.WENPAD_E2E_DATA!, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 });
+  },
 };

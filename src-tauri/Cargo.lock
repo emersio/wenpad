@@ -4202,9 +4202,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-plugin-wdio"
-version = "1.5.1"
+version = "2.0.0-next.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b9bd7c010be21e8f7011f7249fdb0a5921cd6c2beafeb15482b92c58b70757e0"
+checksum = "86b0c181c43c53c3b5b761c40121a26687fece36c4870c8f4d0dac9076fbb742"
 dependencies = [
  "log",
  "serde",
