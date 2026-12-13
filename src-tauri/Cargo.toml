@@ -33,7 +33,7 @@ tokio = { version = "1", features = ["time"] }
 # The file path and version a write sends in its headers, which the page URI-encodes.
 percent-encoding = "2"
 # WebdriverIO's hooks into the page and its WebDriver server, in test builds only.
-tauri-plugin-wdio = { version = "1", optional = true }
+tauri-plugin-wdio = { version = "=2.0.0-next.1", optional = true }
 # Its 1.x releases link gtk 0.18 on Linux, which can't be built beside Tauri's gtk 0.19.
 tauri-plugin-wdio-webdriver = { version = "=2.0.0-next.1", optional = true }
 

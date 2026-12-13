@@ -1,10 +1,9 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { $, browser, expect } from '@wdio/globals';
-import { launcher } from '@wdio/tauri-service';
-import { app, service } from './wdio.conf';
+import { app } from './wdio.conf';
 
 /** The folder the app keeps its state in and reads its dialog answers from. */
 export const data = process.env.WENPAD_E2E_DATA!;
@@ -89,7 +88,7 @@ export function opened(): string[] {
   catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []; throw error; }
 }
 
-let relaunched: launcher | undefined, restarting: (() => Promise<void>) | undefined, overwritten = false;
+let relaunched: ChildProcess | undefined, restarting: (() => Promise<void>) | undefined, overwritten = false;
 /** Quits the app by closing its window, as a person does, and starts it again with the same state folder, handing it
  * these files as the system's "Open with" does. The test's session ends first and a second session closes the window,
  * so no session is left in the app that quit; the next session starts in the new app. When the test's last session
@@ -107,9 +106,13 @@ export async function restart(...files: string[]) {
       if (!(await fetch(`${server}/status`).then(() => true, () => false))) break;
       if (attempt === 3) throw new Error('WenPad did not quit when its window was closed');
     }
-    const capabilities = { ...structuredClone(app), 'wdio:tauriServiceOptions': { appArgs: files } };
-    relaunched = new launcher(service, capabilities, {});
-    await relaunched.onPrepare({}, [capabilities]);
+    relaunched = spawn(app['tauri:options']!.application!, files,
+      { env: { ...process.env, TAURI_WEBDRIVER_PORT: String(browser.options.port) }, stdio: 'ignore' });
+    const until = Date.now() + 30000;
+    while (!(await fetch(`${server}/status`).then(() => true, () => false))) {
+      if (Date.now() > until) throw new Error('WenPad did not start again within 30 s');
+      await setTimeout(100);
+    }
   };
   if (!overwritten) {
     overwritten = true;
@@ -119,7 +122,7 @@ export async function restart(...files: string[]) {
       const run = restarting;
       restarting = undefined;
       if (run) return run();
-      await relaunched?.onComplete();
+      relaunched?.kill();
       relaunched = undefined;
     });
   }
