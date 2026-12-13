@@ -3,10 +3,12 @@
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { homeDir } from '@tauri-apps/api/path';
+import { getCurrentWindow } from '@tauri-apps/api/window';
 import { openPaths, start } from '../app';
 import './git.css';
 import type { Extensions } from '../extensions';
 import { notice } from '../ui/dom';
+import type { Action } from '../ui/menus';
 import { accountButton } from './account';
 import { cloneButton, cloneCommand } from './clone';
 import { diskPath, fileFolder } from './files';
@@ -31,12 +33,22 @@ const colourFrame = () => {
     text: style.getPropertyValue('--ink').trim(),
   }).catch(() => {});
 };
+/** The window fills the screen, with no title bar or taskbar, or goes back to its size. */
+let fullScreen = false;
+const fullScreenCommand: Action = {
+  id: 'fullscreen', menu: 'View', label: 'Full screen', state: () => ({ selected: fullScreen }),
+  run: () => void (async () => {
+    const window = getCurrentWindow();
+    fullScreen = !await window.isFullscreen();
+    await window.setFullscreen(fullScreen);
+  })(),
+};
 const extensions: Extensions = {
   save: saveAll, changed, history: openHistory,
   folder: (source, panel) => { offerRepository(source, panel); syncInFolder(source, panel); },
   home: (header, actions) => { accountButton(header); cloneButton(actions); },
   workspace: (doc, header, footer) => { accountButton(header); githubStatus(doc, footer); },
-  commands: doc => [cloneCommand, syncCommand(doc)],
+  commands: doc => [cloneCommand, syncCommand(doc), fullScreenCommand],
   preferences: gitPreferences, diskPath,
 };
 // Home shows a file opened on its own by its folder from the user folder, so that is looked up before the first screen.
