@@ -39,7 +39,7 @@ tauri-plugin-wdio-webdriver = { version = "=2.0.0-next.1", optional = true }
 
 [target.'cfg(windows)'.dependencies]
 # For the window frame in webview.rs: the version Tauri itself uses, so it builds once.
-windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Dwm"] }
+windows = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm"] }
 keyring-core = "1.1"
 
 [target.'cfg(not(target_os = "linux"))'.dependencies]
