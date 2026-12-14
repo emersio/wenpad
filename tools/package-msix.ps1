@@ -1,6 +1,6 @@
 # Builds an unsigned MSIX from the current release build.
 #
-# Prereqs: release binary built (npm run build, or cargo build --release).
+# Prereqs: a release build in src-tauri/target/release.
 # Windows SDK provides makeappx.exe.
 #
 #   pwsh tools\package-msix.ps1                 # version from Package.appxmanifest
@@ -23,22 +23,19 @@ if ($Version) {
 }
 if ($ver -like '0.*') { throw "Package version $ver has major 0, which the Store rejects. Use >= 1.0.0." }
 
-# Locate the newest x64 makeappx.exe from the installed Windows SDK.
-$makeappx = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Recurse -Filter makeappx.exe -ErrorAction SilentlyContinue |
+$makeappx = Get-ChildItem (Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin') -Recurse -Filter makeappx.exe -ErrorAction SilentlyContinue |
   Where-Object { $_.FullName -match '\\x64\\' } | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
-if (-not $makeappx) { throw 'makeappx.exe not found. Install the Windows SDK (App Cert Kit / SDK).' }
+if (-not $makeappx) { throw 'makeappx.exe not found. Install the Windows SDK.' }
 
 $exe = Join-Path $rel 'wenpad.exe'
 if (-not (Test-Path $exe)) { throw "Missing build artifact: $exe (run the release build first)." }
 
-# Assemble a clean payload (do not reuse dist\ to avoid stale files).
 $payload = Join-Path $env:TEMP 'wenpad-msix-payload'
 if (Test-Path $payload) { Remove-Item $payload -Recurse -Force }
 New-Item -ItemType Directory -Force $payload | Out-Null
 Copy-Item $exe $payload
 Copy-Item (Join-Path $root 'Assets') (Join-Path $payload 'Assets') -Recurse
 
-# Copy the manifest into the payload, setting the Identity version to $ver.
 # The (?m)^\s*Version=" anchor matches only the Identity line, not the
 # MinVersion / MaxVersionTested attributes on the Dependencies element.
 $enc = New-Object System.Text.UTF8Encoding($false)
