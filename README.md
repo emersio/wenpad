@@ -34,6 +34,7 @@ Requires Node.js and npm.
     npm test
     npm run build
     node tools/check-contract.mjs
+    node tools/check-permissions.mjs
 
 `npm test` runs the Vitest suite.
 
