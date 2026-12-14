@@ -1,0 +1,18 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node",
+      "vitest/globals",
+      "vite/client"
+    ]
+  },
+  "include": [
+    "./**/*.ts",
+    "../src/**/*.d.ts",
+    "../vite.config.ts"
+  ],
+  "exclude": [
+    "app"
+  ]
+}
