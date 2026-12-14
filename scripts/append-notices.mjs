@@ -1,6 +1,9 @@
 // Append licence notices for bundled packages: node scripts/append-notices.mjs <package dir>...
 // The build's notices guard prints the directories to pass.
-import { readFileSync, readdirSync, appendFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+const rust = '\n\nRust libraries in the desktop app\n\n';
+const [packages, crates] = readFileSync('THIRD_PARTY_NOTICES.txt', 'utf8').split(rust);
+let added = '';
 for (const dir of process.argv.slice(2)) {
   const name = dir.replace(/\\/g, '/').split('node_modules/').pop();
   const file = readdirSync(dir).find(entry => /^(licen[cs]e|copying)/i.test(entry));
@@ -9,5 +12,6 @@ for (const dir of process.argv.slice(2)) {
     process.exitCode = 1;
     continue;
   }
-  appendFileSync('THIRD_PARTY_NOTICES.txt', `\n\n${name} — ${file}\n\n${readFileSync(`${dir}/${file}`, 'utf8').trim()}\n`);
+  added += `\n\n${name} — ${file}\n\n${readFileSync(`${dir}/${file}`, 'utf8').trim()}\n`;
 }
+writeFileSync('THIRD_PARTY_NOTICES.txt', packages + added + rust + crates);
