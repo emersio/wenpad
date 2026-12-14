@@ -33,6 +33,7 @@ Requires Node.js and npm.
     npm run typecheck
     npm test
     npm run build
+    node tools/check-contract.mjs
 
 `npm test` runs the Vitest suite; the real-app suite is under [Desktop app](#desktop-app).
 
