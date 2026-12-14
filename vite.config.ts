@@ -1,15 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 import { fileURLToPath, URL } from 'node:url';
-export default defineConfig(({ mode }) => {
-  // The desktop app's page, built into its own folder, which Tauri bundles. The e2e build is the same page with
-  // WebdriverIO's hooks, for the test app only.
-  const e2e = mode === 'e2e';
+export default defineConfig(() => {
+  // The desktop app's page, built into its own folder, which Tauri bundles.
   return {
     plugins: [
       {
         name: 'wenpad-notices',
-        apply: () => !e2e,
         generateBundle() {
           // Every bundled npm package needs a "<name> — <licence file>" entry in the notices.
           const [notices, crates] = readFileSync('THIRD_PARTY_NOTICES.txt', 'utf8').split('\n\nRust libraries in the desktop app\n\n');
@@ -36,13 +33,6 @@ export default defineConfig(({ mode }) => {
             );
         },
       },
-      {
-        name: 'wenpad-e2e',
-        apply: () => e2e,
-        transform(code, id) {
-          if (id.endsWith('/src/native/main.ts')) return "import '@wdio/tauri-plugin';\n" + code;
-        },
-      },
     ],
     publicDir: 'src/native/public',
     server: { watch: { ignored: ['**/src-tauri/**'] } },
@@ -54,7 +44,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
-      outDir: e2e ? 'dist-e2e' : 'dist-desktop',
+      outDir: 'dist-desktop',
       // Mermaid's on-demand diagram engines (ELK layout, its grammar parser) are third-party chunks
       // of up to about 1.5 MB that load only when a diagram needs them.
       chunkSizeWarningLimit: 1500,
