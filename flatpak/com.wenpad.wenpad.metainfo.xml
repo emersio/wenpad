@@ -70,6 +70,12 @@
   </supports>
 
   <releases>
+    <release version="1.1.2" date="2026-12-14">
+      <description>
+        <p>The links to WenPad's source code and issue tracker point to its new home, emersio/wenpad.</p>
+        <p>Updated libraries, among them the bundled fonts and the zip library behind drafts backups.</p>
+      </description>
+    </release>
     <release version="1.1.1" date="2026-12-13">
       <description>
         <p>On Windows, your GitHub sign-in stays on this computer and no longer roams with your Windows profile.</p>
