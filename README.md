@@ -5,7 +5,7 @@ WenPad is a writing app for Markdown, notes, code and config files. Open a file 
 - On Windows, get it from the [Microsoft Store](https://apps.microsoft.com/detail/9N5TJDKJHTXD).
 - On Linux, install it with Flatpak:
 
-      flatpak install --user https://terminalis.github.io/packages/flatpak/wenpad.flatpakref
+      flatpak install --user https://emersio.github.io/packages/flatpak/wenpad.flatpakref
 
 WenPad has no accounts of its own; it can sign in to GitHub to sync repositories.
 
