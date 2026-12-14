@@ -18,6 +18,7 @@ updates:
     groups:
       cargo:
         patterns: ["*"]
+        exclude-patterns: ["windows"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
