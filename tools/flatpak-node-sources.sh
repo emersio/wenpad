@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Writes flatpak/node-sources.json: every npm package in package-lock.json as a Flatpak source, so the
-# Flatpak build (which has no network) can build the desktop page. WenPad's addition beside app-starter's
-# tools/flatpak-cargo-sources.sh, using Flathub's flatpak-node-generator from a pinned commit,
-# installed into a throwaway folder. Needs python3 with pip. Run from anywhere; CI and local builds both use it.
+# Flatpak build (which has no network) can build the page. Uses Flathub's flatpak-node-generator at a pinned
+# commit, installed into a throwaway folder. Needs python3 with pip. Run from anywhere; CI and local builds both use it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
