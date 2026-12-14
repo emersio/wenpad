@@ -1,10 +1,10 @@
-// Regenerate the desktop app's Rust notices whenever src-tauri/Cargo.lock changes: node scripts/rust-notices.mjs
+// Regenerate the Rust section of THIRD_PARTY_NOTICES.txt whenever src-tauri/Cargo.lock changes: node scripts/rust-notices.mjs
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { unzipSync } from 'fflate';
 
-const notices = 'src-tauri/THIRD_PARTY_NOTICES.txt';
+const notices = 'THIRD_PARTY_NOTICES.txt', rust = '\n\nRust libraries in the desktop app\n\n';
 const commits = {
   'winapi-i686-pc-windows-gnu 0.4.0': '9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa',
   'winapi-x86_64-pc-windows-gnu 0.4.0': '9497609ef44cc9bcd16cd2411c0ee6ccaf5483aa',
@@ -91,6 +91,6 @@ const credited = new Set(about.crates.map(item => item.package.name));
 const unbuilt = new Set(readFileSync('src-tauri/Cargo.lock', 'utf8').split('[[package]]').slice(1)
   .filter(block => block.includes('\nsource = ')).map(block => /name = "([^"]+)"/.exec(block)[1])
   .filter(name => !credited.has(name)));
-writeFileSync(notices, [...entries].map(([text, names]) => `${names.join('\n')}\n\n${text}\n\n`).join('\n')
+writeFileSync(notices, readFileSync(notices, 'utf8').split(rust)[0] + rust + [...entries].map(([text, names]) => `${names.join('\n')}\n\n${text}\n\n`).join('\n')
   + `\nIn Cargo.lock but not built into the app: ${[...unbuilt].join(', ')}.\n`);
 console.log(`No copyright line in the licence of: ${unnamed.join(', ')}.`);

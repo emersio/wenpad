@@ -6,7 +6,6 @@ on:
     paths:
       - 'website/**'
       - THIRD_PARTY_NOTICES.txt
-      - src-tauri/THIRD_PARTY_NOTICES.txt
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -29,8 +28,7 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v6
       - name: Add the third-party notices
-        run: |
-          { cat THIRD_PARTY_NOTICES.txt; printf '\n\nRust libraries in the desktop app\n\n'; cat src-tauri/THIRD_PARTY_NOTICES.txt; } > website/THIRD_PARTY_NOTICES.txt
+        run: cp THIRD_PARTY_NOTICES.txt website/
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5
         with:

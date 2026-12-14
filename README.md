@@ -61,9 +61,9 @@ Microsoft Store. [flatpak/README.md](flatpak/README.md) covers building the Flat
 `.github/workflows/release.yml`: the version lives in `package.json`, and each release needs a matching
 `<release>` entry in the Flatpak metainfo.
 
-The Rust third-party notices in `src-tauri/THIRD_PARTY_NOTICES.txt` are regenerated with
+The Rust section of `THIRD_PARTY_NOTICES.txt` is regenerated with
 `node scripts/rust-notices.mjs` when `src-tauri/Cargo.lock` changes; the build fails on a `Cargo.lock` library
-they neither credit nor list as not built.
+it neither credits nor lists as not built.
 
 ## Licence
 
@@ -71,4 +71,4 @@ WenPad's own code is released under the MIT Licence; see [LICENSE](LICENSE).
 
 ## Attribution
 
-WenPad's editor incorporates and adapts source from TOAST UI Editor and its parser, together with material from other open-source projects. Required copyright, licence and attribution notices are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). The desktop app's Rust libraries are listed in [src-tauri/THIRD_PARTY_NOTICES.txt](src-tauri/THIRD_PARTY_NOTICES.txt), generated with [cargo-about](https://github.com/EmbarkStudios/cargo-about).
+WenPad's editor incorporates and adapts source from TOAST UI Editor and its parser, together with material from other open-source projects. Required copyright, licence and attribution notices are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Its last section lists the desktop app's Rust libraries, generated with [cargo-about](https://github.com/EmbarkStudios/cargo-about).

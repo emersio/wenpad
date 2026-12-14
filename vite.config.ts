@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
         apply: () => !e2e,
         generateBundle() {
           // Every bundled npm package needs a "<name> — <licence file>" entry in the notices.
-          const notices = readFileSync('THIRD_PARTY_NOTICES.txt', 'utf8');
+          const [notices, crates] = readFileSync('THIRD_PARTY_NOTICES.txt', 'utf8').split('\n\nRust libraries in the desktop app\n\n');
           const packages = new Map<string, string>();
           for (const id of this.getModuleIds()) {
             const path = id.replace(/\\/g, '/'), match = [...path.matchAll(/\/node_modules\/((?:@[^/]+\/)?[^/]+)/g)].pop();
@@ -24,14 +24,14 @@ export default defineConfig(({ mode }) => {
               'THIRD_PARTY_NOTICES.txt has no entry for:\n' + missing.map(([, dir]) => dir).join('\n') +
                 '\nAdd them with: node scripts/append-notices.mjs <the folders above>'
             );
-          const rust = '\n' + readFileSync('src-tauri/THIRD_PARTY_NOTICES.txt', 'utf8');
+          const rust = '\n' + crates;
           const unbuilt = /\nIn Cargo\.lock but not built into the app: (.*)\.\s*$/.exec(rust)?.[1].split(', ') ?? [];
           const uncredited = new Set(readFileSync('src-tauri/Cargo.lock', 'utf8').split('[[package]]').slice(1)
             .filter(block => block.includes('\nsource = ')).map(block => /name = "([^"]+)"/.exec(block)![1])
             .filter(name => !rust.includes('\n' + name + ' — ') && !unbuilt.includes(name)));
           if (uncredited.size)
             throw Error(
-              'src-tauri/THIRD_PARTY_NOTICES.txt has no entry for:\n' + [...uncredited].join('\n') +
+              'THIRD_PARTY_NOTICES.txt has no entry for:\n' + [...uncredited].join('\n') +
                 '\nRegenerate it with: node scripts/rust-notices.mjs'
             );
         },
