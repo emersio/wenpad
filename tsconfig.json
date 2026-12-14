@@ -30,7 +30,6 @@
     "src/**/*.ts",
     "tests/**/*.ts",
     "scripts/**/*.ts",
-    "website/**/*.js",
     "vite.config.ts"
   ],
   "exclude": [

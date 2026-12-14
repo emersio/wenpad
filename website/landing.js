@@ -6,8 +6,6 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 /**
  * Screenshots of the real app. Each comes in light and dark; only the one in view loads, and phones get their own
  * size where the shot has one.
- * @param {string} name
- * @param {'light' | 'dark'} theme
  */
 const picture = (name, theme) => {
   const { desktop: [width, height], phone } = shots[name];
