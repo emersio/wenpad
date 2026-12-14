@@ -19,9 +19,9 @@ const exists = (path: string) => existsSync(website + (path.endsWith('/') ? path
 it('the install page links to the Store listing and the Flatpak, with the install command', () => {
   const page = read('install/index.html');
   expect(page).toContain('href="https://apps.microsoft.com/detail/9N5TJDKJHTXD"');
-  expect(page).toContain('href="https://terminalis.github.io/packages/flatpak/wenpad.flatpakref"');
+  expect(page).toContain('href="https://emersio.github.io/packages/flatpak/wenpad.flatpakref"');
   expect(page).toContain(
-    '<code tabindex="0">flatpak install --user https://terminalis.github.io/packages/flatpak/wenpad.flatpakref</code>');
+    '<code tabindex="0">flatpak install --user https://emersio.github.io/packages/flatpak/wenpad.flatpakref</code>');
 });
 
 it('the landing page links to /install/, and that page exists', () => {

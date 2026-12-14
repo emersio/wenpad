@@ -107,7 +107,7 @@ export const legalPages = [
   ['Terms of Service', site + '/terms.html'],
   ['Third-party notices', site + '/THIRD_PARTY_NOTICES.txt'],
 ] as const;
-/** Send feedback, in Home's menu and the Help menu: wenpad.com's feedback page, which forwards to a new issue on WenPad's repository. */
+/** Send feedback, in Home's menu and the Help menu: wenpad.com's feedback page, which forwards to the issues on WenPad's repository. */
 export const feedbackPage = 'https://wenpad.com/feedback/';
 /** Every legal link's rel: the page it opens gets no handle on WenPad and no referrer. */
 export const legalRel = 'noopener noreferrer';
