@@ -1,6 +1,5 @@
 node_modules/
 dist-desktop/
-dist-e2e/
 src-tauri/target/
 src-tauri/gen/
 .worktrees/

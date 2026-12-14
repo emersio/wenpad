@@ -2,8 +2,6 @@
 // files, git and GitHub.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-#[cfg(feature = "e2e")]
-mod e2e;
 mod failure;
 mod files;
 mod git;
@@ -21,10 +19,8 @@ use std::sync::{Arc, Mutex};
 use tauri::ipc::{Channel, InvokeBody, Request, Response};
 use tauri::webview::NewWindowResponse;
 use tauri::{Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
-#[cfg(not(feature = "e2e"))]
 use tauri_plugin_dialog::DialogExt;
 use tauri_plugin_fs::FsExt;
-#[cfg(not(feature = "e2e"))]
 use tauri_plugin_opener::OpenerExt;
 
 /// Files handed to WenPad that the page hasn't taken yet.
@@ -133,18 +129,15 @@ fn reach_written(allowed: impl Fn(&Path) -> bool, path: &str) -> Result<PathBuf,
 }
 
 #[derive(serde::Deserialize)]
-#[cfg_attr(feature = "e2e", allow(dead_code))]
 struct Filter {
     name: String,
     extensions: Vec<String>,
 }
 
-#[cfg(not(feature = "e2e"))]
 fn pick_file(app: &tauri::AppHandle) -> Option<PathBuf> {
     app.dialog().file().blocking_pick_file()?.into_path().ok()
 }
 
-#[cfg(not(feature = "e2e"))]
 fn pick_folder(
     app: &tauri::AppHandle,
     title: Option<String>,
@@ -160,7 +153,6 @@ fn pick_folder(
     dialog.blocking_pick_folder()?.into_path().ok()
 }
 
-#[cfg(not(feature = "e2e"))]
 fn pick_save_target(app: &tauri::AppHandle, name: String, filters: Vec<Filter>) -> Option<PathBuf> {
     filters
         .iter()
@@ -171,29 +163,6 @@ fn pick_save_target(app: &tauri::AppHandle, name: String, filters: Vec<Filter>) 
         .blocking_save_file()?
         .into_path()
         .ok()
-}
-
-#[cfg(feature = "e2e")]
-fn pick_file(_app: &tauri::AppHandle) -> Option<PathBuf> {
-    e2e::answer()
-}
-
-#[cfg(feature = "e2e")]
-fn pick_folder(
-    _app: &tauri::AppHandle,
-    _title: Option<String>,
-    _start: Option<String>,
-) -> Option<PathBuf> {
-    e2e::answer()
-}
-
-#[cfg(feature = "e2e")]
-fn pick_save_target(
-    _app: &tauri::AppHandle,
-    _name: String,
-    _filters: Vec<Filter>,
-) -> Option<PathBuf> {
-    e2e::answer()
 }
 
 fn shown(path: PathBuf) -> String {
@@ -319,27 +288,14 @@ fn files_remove(app: tauri::AppHandle, path: String) -> Result<(), String> {
     .map_err(failed)
 }
 
-#[cfg(not(feature = "e2e"))]
 fn open_url(app: &tauri::AppHandle, url: &tauri::Url) {
     let _ = app.opener().open_url(url.as_str(), None::<&str>);
 }
 
-#[cfg(not(feature = "e2e"))]
 fn open_path(app: &tauri::AppHandle, path: &Path) -> Result<(), String> {
     app.opener()
         .open_path(path.to_string_lossy(), None::<&str>)
         .map_err(|error| error.to_string())
-}
-
-#[cfg(feature = "e2e")]
-fn open_url(_app: &tauri::AppHandle, url: &tauri::Url) {
-    e2e::open(url.as_str());
-}
-
-#[cfg(feature = "e2e")]
-fn open_path(_app: &tauri::AppHandle, path: &Path) -> Result<(), String> {
-    e2e::open(&path.to_string_lossy());
-    Ok(())
 }
 
 /// Whether `path` names an image of a type the page shows: the only files handed to the system's app.
@@ -615,14 +571,8 @@ fn own(url: &tauri::Url) -> bool {
         || (cfg!(dev) && url.host_str() == Some("127.0.0.1"))
 }
 
-#[cfg(not(feature = "e2e"))]
 fn data_dir(app: &tauri::App) -> tauri::Result<PathBuf> {
     app.path().app_data_dir()
-}
-
-#[cfg(feature = "e2e")]
-fn data_dir(_app: &tauri::App) -> tauri::Result<PathBuf> {
-    Ok(e2e::data_dir())
 }
 
 fn main() {
@@ -645,12 +595,7 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init());
     // Keeps access to picked files and folders after a restart; after the file plugin.
-    #[cfg(not(feature = "e2e"))]
     let builder = builder.plugin(tauri_plugin_persisted_scope::init());
-    #[cfg(feature = "e2e")]
-    let builder = builder
-        .plugin(tauri_plugin_wdio::init())
-        .plugin(tauri_plugin_wdio_webdriver::init());
     builder
         // Links are opened by the window's own handlers below.
         .plugin(
@@ -699,8 +644,6 @@ fn main() {
         .setup(|app| {
             // The files WenPad was started with.
             hand_over(app.handle(), std::env::args());
-            #[cfg(feature = "e2e")]
-            e2e::isolate_git();
             let data = data_dir(app)?;
             app.manage(State::new(data.clone()));
             let (links, popups) = (app.handle().clone(), app.handle().clone());
@@ -731,8 +674,6 @@ fn main() {
                 open_url(&popups, &url);
                 NewWindowResponse::Deny
             });
-            #[cfg(feature = "e2e")]
-            let builder = builder.data_directory(data.join("webview"));
             let _window = builder.build()?;
             #[cfg(target_os = "linux")]
             webview::configure(&_window);

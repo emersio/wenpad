@@ -11,8 +11,5 @@
     "./**/*.ts",
     "../src/**/*.d.ts",
     "../vite.config.ts"
-  ],
-  "exclude": [
-    "app"
   ]
 }
