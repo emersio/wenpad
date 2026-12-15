@@ -116,9 +116,9 @@ test('workflow files are committed with a sign-in that allows them, or when the 
   expect(commits.map(([, paths]) => paths)).toEqual([['.github/workflows/ci.yml'], ['.github/workflows/ci.yml']]);
 });
 
-test('a file that could not be written is not committed, and the save counts as cancelled', async () => {
+test('a file that could not be written is not committed, and the save counts as canceled', async () => {
   answer(groups => new Map([[groups[0].place!.root, 'Edit']]));
-  expect(await saveAll([openDocument(work.id, 'notes.md', 'x', 'y')], 'save', tools(false))).toBe('cancelled');
+  expect(await saveAll([openDocument(work.id, 'notes.md', 'x', 'y')], 'save', tools(false))).toBe('canceled');
   expect(commits).toEqual([]);
 });
 

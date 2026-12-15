@@ -37,9 +37,9 @@ struct Cloning(Mutex<Arc<AtomicBool>>);
 
 impl Cloning {
     fn start(&self) -> Arc<AtomicBool> {
-        let cancelled = Arc::default();
-        *self.0.lock().unwrap() = Arc::clone(&cancelled);
-        cancelled
+        let canceled = Arc::default();
+        *self.0.lock().unwrap() = Arc::clone(&canceled);
+        canceled
     }
 
     fn cancel(&self) {
@@ -68,7 +68,7 @@ fn opened_files(opened: tauri::State<Opened>) -> Vec<String> {
 /// Tauri's window theme, which would also change the page's own light-or-dark preference.
 #[tauri::command]
 fn set_frame(window: tauri::WebviewWindow, dark: bool, background: String, text: String) {
-    webview::colour_frame(&window, dark, &background, &text);
+    webview::color_frame(&window, dark, &background, &text);
 }
 
 fn refusal(path: &Path) -> String {
@@ -436,10 +436,10 @@ async fn git_clone(
 ) -> Result<git::Cloned, Failure> {
     git::check_address(&url)?;
     let into = reach_in(&app, &folder).map_err(message)?;
-    let cancelled = app.state::<Cloning>().start();
+    let canceled = app.state::<Cloning>().start();
     with_login(&github, move |login| {
         let mut shown = None;
-        git::clone(&url, &into, login.as_ref(), &cancelled, |step| {
+        git::clone(&url, &into, login.as_ref(), &canceled, |step| {
             let percent = match step {
                 git::Step::Receiving { done, total } => (0, done * 100 / total.max(1)),
                 git::Step::Writing { done, total } => (1, done * 100 / total.max(1)),
@@ -645,7 +645,9 @@ fn main() {
             // The files WenPad was started with.
             hand_over(app.handle(), std::env::args());
             let data = data_dir(app)?;
-            app.manage(State::new(data.clone()));
+            let state = State::new(data.clone());
+            state.rename_fields()?;
+            app.manage(state);
             let (links, popups) = (app.handle().clone(), app.handle().clone());
             let builder = WebviewWindowBuilder::new(
                 app,
@@ -710,7 +712,7 @@ mod tests {
     }
 
     #[test]
-    fn a_second_clone_leaves_the_first_cancelled() {
+    fn a_second_clone_leaves_the_first_canceled() {
         let cloning = Cloning::default();
         let first = cloning.start();
         cloning.cancel();

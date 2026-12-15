@@ -60,7 +60,7 @@
   position: relative;
   height: calc(800 * var(--u));
 }
-/* Centred on the screen's height; on phones, in the space above the faded file. */
+/* Centered on the screen's height; on phones, in the space above the faded file. */
 .doorway-copy {
   position: absolute;
   z-index: 1;

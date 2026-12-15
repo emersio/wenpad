@@ -68,8 +68,8 @@ export function moveToFolder(doc: OpenDocument, actions: Pick<WorkspaceActions, 
   if (folder) moveDialog(folder, pathOf(doc), (from, to) => actions.moveFile(folder, from, to),
     path => actions.createFolder(folder, path));
 }
-export function toggleFavourite(doc: OpenDocument) {
-  void doc.autosave.updateMetadata({ favourite: !doc.favourite });
+export function toggleFavorite(doc: OpenDocument) {
+  void doc.autosave.updateMetadata({ favorite: !doc.favorite });
 }
 /** What Copy path copies: the full path on disk where WenPad knows it, else the path in its folder; null for a file
  * with neither. */
@@ -152,8 +152,8 @@ export function workspaceCommands(host: CommandsHost): Action[] {
       const folder = folderOf(doc);
       if (folder) actions.deleteEntry(folder, pathOf(doc), 'file');
     }, inFolder],
-    ['File', 'favourite', 'Add/remove favourite', () => toggleFavourite(doc),
-      selected(() => doc.favourite)],
+    ['File', 'favorite', 'Add/remove favorite', () => toggleFavorite(doc),
+      selected(() => doc.favorite)],
     ['File', 'details', 'Details', () => showDetails(doc)],
     ['File', 'copy-path', 'Copy path', () => copyPath(doc),
       { state: () => ({ disabled: copyablePath(doc) === null }) }],

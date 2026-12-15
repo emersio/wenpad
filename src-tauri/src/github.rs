@@ -53,7 +53,7 @@ pub enum Ended {
     SignedIn { account: Account, remembered: bool },
     Expired,
     Declined,
-    Cancelled,
+    Canceled,
 }
 
 /// One of the account's repositories, for Clone's list.
@@ -282,10 +282,10 @@ impl GitHub {
         Ok(shown)
     }
 
-    /// Waits for the writer to authorise the code, polling at GitHub's interval.
+    /// Waits for the writer to authorize the code, polling at GitHub's interval.
     pub async fn wait(&self) -> Result<Ended, Failure> {
         let Some(mut pending) = self.pending.lock().unwrap().clone() else {
-            return Ok(Ended::Cancelled);
+            return Ok(Ended::Canceled);
         };
         loop {
             tokio::time::sleep(Duration::from_secs(pending.interval)).await;
@@ -296,7 +296,7 @@ impl GitHub {
                 .as_ref()
                 .map(|now| now.device_code.clone());
             if current.as_deref() != Some(pending.device_code.as_str()) {
-                return Ok(Ended::Cancelled);
+                return Ok(Ended::Canceled);
             }
             let body = format!(
                 "client_id={CLIENT_ID}&device_code={}&grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Adevice_code",
@@ -381,7 +381,7 @@ mod store {
 
     /// Keeps the sign-in, replacing any earlier one; false when the credential store can't.
     pub async fn save(signed: &Signed) -> bool {
-        let secret = serde_json::to_vec(signed).expect("a sign-in serialises");
+        let secret = serde_json::to_vec(signed).expect("a sign-in serializes");
         entry().is_some_and(|entry| entry.set_secret(&secret).is_ok())
     }
 
@@ -423,7 +423,7 @@ mod store {
             ("service", "github.com"),
             ("account", signed.account.login.as_str()),
         ];
-        let secret = serde_json::to_vec(signed).expect("a sign-in serialises");
+        let secret = serde_json::to_vec(signed).expect("a sign-in serializes");
         keyring.delete(&SERVICE).await.is_ok()
             && keyring
                 .create_item("WenPad: GitHub", &attributes, secret, false)

@@ -28,7 +28,7 @@
 .help-topic p {
   margin: 0;
 }
-/* Getting Started: icon rows, then how your files are kept as labelled rows. */
+/* Getting Started: icon rows, then how your files are kept as labeled rows. */
 .start-steps {
   display: grid;
   gap: 14px;

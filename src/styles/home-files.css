@@ -6,34 +6,34 @@
   font-size: 26px;
   letter-spacing: -0.02em;
 }
-.home-favourites {
+.home-favorites {
   margin-bottom: 52px;
 }
-/* Favourites' heading carries the view and sort buttons at its right end. */
-.favourites-head {
+/* Favorites' heading carries the view and sort buttons at its right end. */
+.favorites-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 18px;
 }
-.favourites-head > h2 {
+.favorites-head > h2 {
   margin: 0;
 }
-.favourite-tools {
+.favorite-tools {
   display: flex;
   gap: 4px;
 }
-.favourite-tools > button {
+.favorite-tools > button {
   width: 40px;
   height: 40px;
   color: var(--muted);
 }
-.favourite-tools > button:hover,
-.favourite-tools > button[aria-expanded="true"] {
+.favorite-tools > button:hover,
+.favorite-tools > button[aria-expanded="true"] {
   color: var(--ink);
 }
-.favourite-grid {
+.favorite-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, min(200px, 100%));
   gap: 20px;
@@ -91,9 +91,9 @@
   min-width: 0;
   padding: 10px 0;
 }
-/* The name buttons of recent rows and favourite cards stretch over their row or card. */
+/* The name buttons of recent rows and favorite cards stretch over their row or card. */
 .recent-open,
-.favourite-open {
+.favorite-open {
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -102,15 +102,15 @@
   text-align: left;
 }
 .recent-open:hover,
-.favourite-open:hover {
+.favorite-open:hover {
   background: none;
 }
 .recent-open:focus-visible,
-.favourite-open:focus-visible {
+.favorite-open:focus-visible {
   outline: none;
 }
 .recent-open::after,
-.favourite-open::after {
+.favorite-open::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -239,7 +239,7 @@
   --icon: 18px;
   margin-top: 2px;
 }
-.favourite-card {
+.favorite-card {
   position: relative;
   min-width: 0;
   border: 1px solid var(--line);
@@ -247,20 +247,20 @@
   background: var(--surface);
   overflow: hidden;
 }
-.favourite-card:hover {
+.favorite-card:hover {
   border-color: var(--muted);
 }
-.favourite-card:has(.favourite-open:focus-visible) {
+.favorite-card:has(.favorite-open:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-.favourite-thumbnail {
+.favorite-thumbnail {
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--surface);
 }
 /* Lay out a page at reading size with Preview's typography, then shrink the entire page into its thumbnail. */
-.favourite-preview {
+.favorite-preview {
   width: 400%;
   min-height: 1100px;
   padding: 80px 88px;
@@ -270,7 +270,7 @@
   pointer-events: none;
   user-select: none;
 }
-.favourite-preview-empty {
+.favorite-preview-empty {
   width: 100%;
   min-height: 0;
   height: 100%;
@@ -281,7 +281,7 @@
   color: var(--muted);
   font-size: 12px;
 }
-.favourite-caption {
+.favorite-caption {
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr) auto;
   column-gap: 10px;
@@ -289,21 +289,21 @@
   padding: 11px 4px 11px 12px;
   border-top: 1px solid var(--line);
 }
-.favourite-caption > .file-more {
+.favorite-caption > .file-more {
   grid-column: 3;
   grid-row: 1 / span 2;
 }
-.favourite-caption > .file-tile {
+.favorite-caption > .file-tile {
   grid-row: span 2;
   width: 30px;
   height: 30px;
   border-radius: var(--radius);
   font-size: 9px;
 }
-.favourite-open {
+.favorite-open {
   font-size: 15px;
 }
-.favourite-caption small {
+.favorite-caption small {
   grid-column: 2;
   color: var(--muted);
   font-size: 12px;
@@ -315,11 +315,11 @@
   .home-content h2 {
     font-size: 23px;
   }
-  .home-favourites {
+  .home-favorites {
     margin-bottom: 40px;
   }
-  /* Favourites scroll sideways instead of stacking full-width cards. */
-  .favourite-grid {
+  /* Favorites scroll sideways instead of stacking full-width cards. */
+  .favorite-grid {
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 156px;
@@ -331,20 +331,20 @@
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
-  .favourite-card {
+  .favorite-card {
     scroll-snap-align: start;
   }
   /* The ⋯ takes the type tile's room in a phone's narrow card; the type stays written under the name. */
-  .favourite-caption {
+  .favorite-caption {
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  .favourite-caption > .file-tile {
+  .favorite-caption > .file-tile {
     display: none;
   }
-  .favourite-caption small {
+  .favorite-caption small {
     grid-column: 1;
   }
-  .favourite-caption > .file-more {
+  .favorite-caption > .file-more {
     grid-column: 2;
     width: 44px;
     height: 44px;

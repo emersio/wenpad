@@ -154,16 +154,16 @@ export function openResources(controller: WenPadController, source: string, fold
 /** What Attributions makes: its format, its name, what it is, and its button. */
 const kinds: { format: AttributionFormat; name: string; what: string; action: string }[] = [
   { format: 'markdown', name: 'Credit line',
-    what: 'A line naming the work, who made it, where it comes from and its licence.', action: 'Insert' },
+    what: 'A line naming the work, who made it, where it comes from and its license.', action: 'Insert' },
   { format: 'comment', name: 'Code comment', what: "The same credit as a comment in this file's language.",
     action: 'Insert' },
-  { format: 'spdx', name: 'Licence header', what: 'SPDX copyright and licence lines, as a comment.',
+  { format: 'spdx', name: 'License header', what: 'SPDX copyright and license lines, as a comment.',
     action: 'Insert' },
   { format: 'cff', name: 'Citation file', what: 'A CITATION.cff file, opened as a new file.',
     action: 'Create CITATION.cff' },
 ];
 const blank: Attribution = { project: '', author: '', authorKind: 'entity', given: '', family: '', url: '',
-  licence: '', copyright: '', modifications: '' };
+  license: '', copyright: '', modifications: '' };
 /** Tools › Attributions…: first what to make, then only that kind's fields, its preview and its button. */
 export function openAttributions(controller: WenPadController,
   create: (source: string, title: string) => void) {
@@ -188,14 +188,14 @@ export function openAttributions(controller: WenPadController,
       let data: () => Attribution;
       if (kind.format === 'spdx') {
         const copyright = entry('Copyright', '2026 Ada Lovelace');
-        const licence = entry('Licence (SPDX identifier)', 'MIT');
-        data = () => ({ ...blank, copyright: copyright.value, licence: licence.value });
+        const license = entry('License (SPDX identifier)', 'MIT');
+        data = () => ({ ...blank, copyright: copyright.value, license: license.value });
       } else if (kind.format === 'cff') {
         const project = entry('Title of the work');
-        const who = dropDown(fields, 'The author is', ['A person', 'An organisation or project']);
+        const who = dropDown(fields, 'The author is', ['A person', 'An organization or project']);
         const family = entry('Family name'), given = entry('Given names (optional)'), name = entry('Name');
         const url = entry('Source address (optional)');
-        const licence = entry('Licence (optional, kept as a comment)'), changes = entry('Your changes (optional)');
+        const license = entry('License (optional, kept as a comment)'), changes = entry('Your changes (optional)');
         const person = () => who.selectedIndex === 0;
         const showWho = () => {
           family.parentElement!.hidden = given.parentElement!.hidden = !person();
@@ -204,14 +204,14 @@ export function openAttributions(controller: WenPadController,
         who.addEventListener('input', showWho);
         showWho();
         data = () => ({ project: project.value, author: name.value, authorKind: person() ? 'person' : 'entity',
-          given: given.value, family: family.value, url: url.value, licence: licence.value, copyright: '',
+          given: given.value, family: family.value, url: url.value, license: license.value, copyright: '',
           modifications: changes.value });
       } else {
         const project = entry('Title of the work'), author = entry('Author (optional)');
-        const url = entry('Source address (optional)'), licence = entry('Licence (optional)');
+        const url = entry('Source address (optional)'), license = entry('License (optional)');
         const changes = entry('Your changes (optional)');
         data = () => ({ ...blank, project: project.value, author: author.value, url: url.value,
-          licence: licence.value, modifications: changes.value });
+          license: license.value, modifications: changes.value });
       }
       const output = preview(''), error = el('p', { role: 'alert' });
       let generated = '';

@@ -45,7 +45,7 @@ export function proseTypedCharacter(source: string, selection: SourceSelection, 
   const at = selection.head, candidate = splice(source, at, at, typed);
   if (!proseRanges(candidate,type).some(span => span.from <= at && span.to > at)) return typed;
   const before = source.slice(0,at), previous = before.at(-1) ?? '';
-  if (preferences.capitalise && /\p{Ll}/u.test(typed) && (/^(?:\uFEFF)?$/.test(before) || /(?:[.!?][ \t]+|(?:^|[\r\n])(?: {0,3}(?:#{1,6} |>|[-+*] |\d+[.)] ))?[ \t]*)$/.test(before))) return typed.toUpperCase();
+  if (preferences.capitalize && /\p{Ll}/u.test(typed) && (/^(?:\uFEFF)?$/.test(before) || /(?:[.!?][ \t]+|(?:^|[\r\n])(?: {0,3}(?:#{1,6} |>|[-+*] |\d+[.)] ))?[ \t]*)$/.test(before))) return typed.toUpperCase();
   if (preferences.smartQuotes && (typed === '"' || typed === "'")) {
     const opening = !previous || /[\s([{]/.test(previous);
     return typed === '"' ? opening ? '\u201c' : '\u201d' : opening ? '\u2018' : '\u2019';

@@ -1,6 +1,6 @@
 WenPad third-party notices
 
-WenPad is licensed under the MIT License. It includes the software below, under the licences given with each.
+WenPad is licensed under the MIT License. It includes the software below, under the licenses given with each.
 
 ================================================================================
 Adapted source and material
@@ -7958,7 +7958,7 @@ DBUS_END_DECLS
 
 --------------------------------------------------------------------------------
 
-libgit2, built into the app by libgit2-sys — libgit2 licence
+libgit2, built into the app by libgit2-sys — libgit2 license
 
  libgit2 is Copyright (C) the libgit2 contributors,
  unless otherwise stated. See the AUTHORS file for details.

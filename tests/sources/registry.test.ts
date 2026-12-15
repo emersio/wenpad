@@ -22,7 +22,7 @@ test('within gives the path inside the root, or null outside it', () => {
 
 const stored = (id: string, sourceId: string, path: string): DraftRecord => ({
   id, identity: { kind: 'source', sourceId, path }, current: { source: id, revision: 0 }, title: path, fileType: 'markdown',
-  favourite: false, localBaseline: null, lastOpened: 1, storageRevision: 3,
+  favorite: false, localBaseline: null, lastOpened: 1, storageRevision: 3,
 });
 test('moveDraft can point a stored draft at a path in another source, and keeps the source otherwise', async () => {
   for (const draft of [stored('one', 'file-1', 'a.md'), stored('two', 'file-2', 'a.md')]) rows('documents').set(draft.id, draft);

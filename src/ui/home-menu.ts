@@ -31,7 +31,7 @@ export function homeMenu(
   const header = el('header', { className: 'home-drawer-header' }, theme, dismiss);
 
   const nav = el('nav', { ariaLabel: 'WenPad' });
-  // Each group is labelled, so assistive technology names the part of the menu it enters.
+  // Each group is labeled, so assistive technology names the part of the menu it enters.
   const group = (label: string) => {
     const id = 'home-menu-' + label.toLowerCase().replaceAll(' ', '-');
     const section = el('div', { role: 'group' },
@@ -50,7 +50,7 @@ export function homeMenu(
   const settings = group('Your files');
   const save = (patch: Preferences) => { void prefs.save(patch); actions.applyHomeOptions(); };
   const switches = [
-    ['Show favourites', 'homeFavourites'], ['Show recent folders', 'homeFolders'],
+    ['Show favorites', 'homeFavorites'], ['Show recent folders', 'homeFolders'],
   ] as const;
   for (const [label, key] of switches) {
     const checked = prefs.value[key] !== false;

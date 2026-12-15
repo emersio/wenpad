@@ -7,7 +7,7 @@ export interface Account { login: string; avatar: string; scopes: string[] }
 export interface DeviceCode { userCode: string; verificationUri: string; expiresIn: number }
 export type SignInEnd =
   | { kind: 'signedIn'; account: Account; remembered: boolean }
-  | { kind: 'expired' } | { kind: 'declined' } | { kind: 'cancelled' };
+  | { kind: 'expired' } | { kind: 'declined' } | { kind: 'canceled' };
 /** One of the account's repositories, for Clone's list. */
 export interface Listed { fullName: string; cloneUrl: string; private: boolean }
 export interface Step { phase: 'receiving' | 'writing'; done: number; total: number }
@@ -38,7 +38,7 @@ export const isFailure = (error: unknown): error is Failure =>
 export interface GitHub {
   /** Starts a sign-in for `repo`, and `workflow` when asked. */
   deviceCode(workflow: boolean): Promise<DeviceCode>;
-  /** Waits until the writer authorises the code, declines it or lets it expire, or the sign-in is cancelled. */
+  /** Waits until the writer authorizes the code, declines it or lets it expire, or the sign-in is canceled. */
   deviceWait(): Promise<SignInEnd>;
   cancelSignIn(): Promise<void>;
   account(): Promise<Account | null>;

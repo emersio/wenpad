@@ -49,13 +49,13 @@ fn clone_name(url: &str) -> Option<&str> {
 }
 
 /// Clones the repository at `url` into a new folder inside `into`, named after it, on its default branch, as
-/// `git clone` does. `progress` hears each step, and setting `cancelled` stops it. A clone that fails or is cancelled
+/// `git clone` does. `progress` hears each step, and setting `canceled` stops it. A clone that fails or is canceled
 /// removes the folder it made.
 pub fn clone(
     url: &str,
     into: &Path,
     login: Option<&Login>,
-    cancelled: &AtomicBool,
+    canceled: &AtomicBool,
     progress: impl FnMut(Step),
 ) -> Result<Cloned, Failure> {
     let name = clone_name(url).ok_or_else(|| message(format!("{url} names no repository.")))?;
@@ -71,7 +71,7 @@ pub fn clone(
     }
     let created = !folder.exists();
     let (asked, progress) = (Cell::new(0), RefCell::new(progress));
-    let stopped = || cancelled.load(Ordering::SeqCst);
+    let stopped = || canceled.load(Ordering::SeqCst);
     let mut remote = callbacks(login, &asked);
     remote.transfer_progress(|stats| {
         progress.borrow_mut()(Step::Receiving {
@@ -88,7 +88,7 @@ pub fn clone(
         .with_checkout(checkout)
         .clone(url, &folder)
     {
-        _ if stopped() => Err(message("The clone was cancelled.")),
+        _ if stopped() => Err(message("The clone was canceled.")),
         Ok(repo) => checked_out(&repo)
             .and_then(|files| filtered(&repo, &files))
             .map(|filtered| Cloned {
@@ -155,7 +155,7 @@ mod tests {
     }
 
     #[test]
-    fn a_clone_needs_an_empty_place_and_leaves_nothing_when_it_fails_or_is_cancelled() {
+    fn a_clone_needs_an_empty_place_and_leaves_nothing_when_it_fails_or_is_canceled() {
         let (origin, _repo) = repository();
         edit(&origin, "a.md", "one\n", "Add a.md");
         let name = origin.file_name().unwrap().to_string_lossy().into_owned();
@@ -171,11 +171,11 @@ mod tests {
         let missing = folder().join("missing");
         assert!(clone_into(&missing, &into).is_err());
         assert!(!into.join("missing").exists());
-        let cancelled = AtomicBool::new(false);
-        let ended = clone(&url(&origin), &into, None, &cancelled, |step| {
-            cancelled.store(matches!(step, Step::Writing { .. }), Ordering::SeqCst);
+        let canceled = AtomicBool::new(false);
+        let ended = clone(&url(&origin), &into, None, &canceled, |step| {
+            canceled.store(matches!(step, Step::Writing { .. }), Ordering::SeqCst);
         });
-        assert_eq!(ended, Err(message("The clone was cancelled.")));
+        assert_eq!(ended, Err(message("The clone was canceled.")));
         assert!(!into.join(&name).exists());
     }
 

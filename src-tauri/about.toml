@@ -1,4 +1,4 @@
-# Licences accepted in the desktop app's Rust libraries; `cargo about generate` names any others.
+# Licenses accepted in the desktop app's Rust libraries; `cargo about generate` names any others.
 # No `targets`: the notices name every library built into the app on any platform. Regenerate them when
 # Cargo.lock changes, with node tools/notices.mjs; tools/check-notices.mjs fails on a library they leave out.
 # WenPad's own crate (publish = false) isn't a third-party library.

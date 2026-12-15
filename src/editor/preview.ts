@@ -46,7 +46,7 @@ function fallbackSource(source: string, from: number, to: number, hiddenComments
   parts.push(source.slice(cursor, to));
   return parts.join('');
 }
-/** Replace GitHub maths outside code and HTML with placeholders that renderPreviewExtras fills with KaTeX. */
+/** Replace GitHub math outside code and HTML with placeholders that renderPreviewExtras fills with KaTeX. */
 function mathPlaceholders(text: string): string {
   const outside = (source: string) => {
     const spans = syntaxSpans(source, 'markdown').filter(s => (s.kind === 'code' && source[s.from] !== '\\') || s.kind === 'html');
@@ -208,7 +208,7 @@ export function renderPreview(source: string, container: HTMLElement, settings: 
       figure.dataset.mermaid = text;
       pre.replaceWith(figure);
       figure.append(pre);
-      // Keep the source readable until Mermaid replaces it; `mermaid` is not a colouring language, so skip the unknown-language warning.
+      // Keep the source readable until Mermaid replaces it; `mermaid` is not a coloring language, so skip the unknown-language warning.
       code.replaceChildren();
       appendSource(code, text, type, settings);
       continue;
@@ -247,7 +247,7 @@ export function renderPreview(source: string, container: HTMLElement, settings: 
     if (el.tagName === 'A')
       el.setAttribute('rel', 'noopener noreferrer');
   }
-  // Show maths as source until KaTeX replaces it (or for good if KaTeX cannot load).
+  // Show math as source until KaTeX replaces it (or for good if KaTeX cannot load).
   for (const el of container.querySelectorAll<HTMLElement>('[data-math]'))
     el.textContent = el.dataset.math === 'display' ? '$$\n' + el.dataset.tex + '\n$$' : '$' + el.dataset.tex + '$';
   return [...warnings];

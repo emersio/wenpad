@@ -130,7 +130,7 @@ it('GitHub alerts, details and align render in Preview', () => {
   renderPreview([
     '> [!WARNING]\n> Mind the step',
     '<details><summary>More</summary>inside</details>',
-    '<div align="center">Centre</div>',
+    '<div align="center">Center</div>',
     '<p align="middle">Dropped</p>',
     '| L | R |\n| :- | -: |\n| a | b |',
   ].join('\n\n') + '\n', host, defaultDisplay);
@@ -140,7 +140,7 @@ it('GitHub alerts, details and align render in Preview', () => {
   expect(alert.textContent).not.toContain('[!WARNING]');
   expect([host.querySelector('details summary')?.textContent, host.querySelector('details')?.textContent])
     .toEqual(['More', 'Moreinside']);
-  expect(host.querySelector('[align="center"]')?.textContent).toBe('Centre');
+  expect(host.querySelector('[align="center"]')?.textContent).toBe('Center');
   expect([...host.querySelectorAll('p')].find(p => p.textContent === 'Dropped')?.hasAttribute('align')).toBe(false);
   expect([...host.querySelectorAll('td')].map(cell => cell.getAttribute('align')))
     .toEqual(['left', 'right']);

@@ -69,8 +69,8 @@ export function renderDiff(target: HTMLElement, diff: LineDiff, before: string, 
   }
   const oldSpans = coloredSpans(before, type), newSpans = coloredSpans(after, type);
   const shown = shownLines(diff.lines);
-  // Markdown source stays neutral in Diff, as in Edit; code files keep lexical colours.
-  const colours = type === 'markdown' ? { ...settings, syntaxHighlighting: false } : settings;
+  // Markdown source stays neutral in Diff, as in Edit; code files keep lexical colors.
+  const colors = type === 'markdown' ? { ...settings, syntaxHighlighting: false } : settings;
   const row = (kind: string, ...cells: Node[]) => {
     const line = element('div', 'diff-line diff-' + kind); line.append(...cells); target.append(line);
   };
@@ -87,7 +87,7 @@ export function renderDiff(target: HTMLElement, diff: LineDiff, before: string, 
     flushSkipped();
     const removed = line.kind === 'remove', offset = removed ? oldOffset : newOffset, code = element('code', '');
     const [text, spans] = removed ? [before, oldSpans] : [after, newSpans];
-    appendSource(code, text, type, colours, spans, offset, offset + line.text.length);
+    appendSource(code, text, type, colors, spans, offset, offset + line.text.length);
     if (line.kind !== 'add') oldOffset += line.text.length;
     if (line.kind !== 'remove') newOffset += line.text.length;
     row(line.kind, element('span', 'diff-number diff-old-number', String(line.oldLine ?? '')),

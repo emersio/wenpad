@@ -5,7 +5,7 @@ export default defineConfig(() => {
   return {
     publicDir: 'src/native/public',
     server: { watch: { ignored: ['**/src-tauri/**'] } },
-    // Pre-bundle Mermaid so its first dynamic import doesn't trigger a dev-server re-optimise and page reload.
+    // Pre-bundle Mermaid so its first dynamic import doesn't trigger a dev-server re-optimize and page reload.
     optimizeDeps: { include: ['mermaid'] },
     resolve: {
       alias: {

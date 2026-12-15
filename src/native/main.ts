@@ -24,8 +24,8 @@ const openFiles = async () => {
   const paths = await invoke<string[]>('opened_files');
   if (paths.length) await openPaths(paths);
 };
-/** The window frame takes WenPad's background and text colours, and its light or dark appearance. */
-const colourFrame = () => {
+/** The window frame takes WenPad's background and text colors, and its light or dark appearance. */
+const colorFrame = () => {
   const root = document.documentElement, style = getComputedStyle(root);
   void invoke('set_frame', {
     dark: root.dataset.theme === 'dark',
@@ -56,8 +56,8 @@ void homeDir().catch(() => '').then(home => {
   extensions.fileFolder = identity => fileFolder(home, identity);
   return start({ extensions });
 }).then(async () => {
-  colourFrame();
-  new MutationObserver(colourFrame).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  colorFrame();
+  new MutationObserver(colorFrame).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   await askBeforeQuitting();
   // Files handed over before the page listens wait in the app, so take them after listening starts.
   await listen('open-files', () => void openFiles().catch(notice));

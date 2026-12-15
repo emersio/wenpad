@@ -64,9 +64,9 @@ export function openClone() {
           : failureText(error);
       }
       // Cancel closed the dialog meanwhile.
-      const cancelled = !cloning;
+      const canceled = !cloning;
       start.disabled = cloning = false;
-      if (cancelled || !cloned) return;
+      if (canceled || !cloned) return;
       close();
       await savePreferences({ cloneFolder: folder }).catch(notice);
       await openFolderPath(cloned.folder);

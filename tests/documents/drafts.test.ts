@@ -20,7 +20,7 @@ const edit = (s: DocumentSession, text: string) =>
 const draft = {
   title: 'a.md',
   fileType: 'markdown',
-  favourite: false,
+  favorite: false,
   localBaseline: null,
   storageRevision: 0,
 } as const;
@@ -31,7 +31,7 @@ function heldWrites() {
     new Promise<DraftWrite>(done => pending.push({ record, expected, done }));
   return { pending, save };
 }
-test('revision 4 acknowledgement cannot mark revision 5 saved; pending writes coalesce and serialize', async () => {
+test('revision 4 acknowledgment cannot mark revision 5 saved; pending writes coalesce and serialize', async () => {
   const s = new DocumentSession('0');
   const { pending, save } = heldWrites(), a = new DraftAutosave(s, draft, save);
   for (const text of ['1', '2', '3', '4']) edit(s, text);
@@ -97,7 +97,7 @@ test.each([
   const s = new DocumentSession('mine');
   const stored: DraftRecord = {
     id: s.id, identity: s.identity, current: { source: 'theirs', revision: 8 }, title: 'Other window', fileType: 'text',
-    favourite: true, localBaseline: null, lastOpened: 1, storageRevision: 4,
+    favorite: true, localBaseline: null, lastOpened: 1, storageRevision: 4,
   };
   const a = new DraftAutosave(s, draft, async () => ({ kind: 'conflict', stored }));
   expect(await write(a)).toBe(false);
@@ -111,19 +111,19 @@ test('metadata changes racing autosave drain after older writes without losing s
   const autosave = new DraftAutosave(session, { ...draft, title: 'Untitled file' }, save);
   const flush = autosave.flush();
   const baseline = { revision: 0, source: 'opened' };
-  const metadata = autosave.updateMetadata({ title: 'Renamed', fileType: 'javascript', favourite: true, localBaseline: baseline });
+  const metadata = autosave.updateMetadata({ title: 'Renamed', fileType: 'javascript', favorite: true, localBaseline: baseline });
   session.applyWriteSource('later typing', 'typing', session.bookmark);
   pending[0].done({ kind: 'saved', storageRevision: 1 });
   await Promise.resolve(); await Promise.resolve();
   expect(pending[1].expected).toBe(1);
-  expect(pending[1].record).toMatchObject({ title: 'Renamed', fileType: 'javascript', favourite: true, localBaseline: baseline, current: { revision: 1, source: 'later typing' } });
+  expect(pending[1].record).toMatchObject({ title: 'Renamed', fileType: 'javascript', favorite: true, localBaseline: baseline, current: { revision: 1, source: 'later typing' } });
   pending[1].done({ kind: 'saved', storageRevision: 2 });
   expect(await flush).toBe(true); expect(await metadata).toBe(true);
   expect(autosave.status).toEqual({ kind: 'saved', revision: 1 });
-  const restored = autosave.updateMetadata({ favourite: false });
+  const restored = autosave.updateMetadata({ favorite: false });
   pending[2].done({ kind: 'saved', storageRevision: 3 });
   expect(await restored).toBe(true);
-  expect(autosave.metadata).toMatchObject({ localBaseline: baseline, favourite: false });
+  expect(autosave.metadata).toMatchObject({ localBaseline: baseline, favorite: false });
   autosave.dispose();
 });
 test('recovery preserves the stored content revision with a fresh undo history', async () => {

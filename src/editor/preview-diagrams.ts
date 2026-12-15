@@ -5,70 +5,70 @@ const series = ['--accent', '--syntax-keyword', '--syntax-string', '--syntax-url
   '--syntax-comment', '--muted'];
 /** Replace each diagram's source with Mermaid's SVG; a diagram Mermaid cannot parse keeps its source. */
 export async function renderDiagrams(figures: HTMLElement[]) {
-  // Preview can close while this module loads; a detached figure has no colours to read.
+  // Preview can close while this module loads; a detached figure has no colors to read.
   if (!figures[0].isConnected) return;
-  const palette = getComputedStyle(figures[0]), colour = (name: string) => palette.getPropertyValue(name);
-  const fills = Array.from({ length: 12 }, (_, i) => colour(series[i % series.length]));
+  const palette = getComputedStyle(figures[0]), color = (name: string) => palette.getPropertyValue(name);
+  const fills = Array.from({ length: 12 }, (_, i) => color(series[i % series.length]));
   mermaid.initialize({
     startOnLoad: false,
     securityLevel: 'strict',
     suppressErrorRendering: true,
     theme: 'base',
     themeCSS: `
-      [class*="section-edge"] { stroke: ${colour('--accent')}; }
+      [class*="section-edge"] { stroke: ${color('--accent')}; }
       [class*="bar-plot"] rect { fill-opacity: .5; }
       ${fills.map((fill, i) => `.radarCurve-${i}, .radarLegendBox-${i} { fill: ${fill}; stroke: ${fill}; }`).join('')}`,
     themeVariables: {
-      background: colour('--surface'),
-      tertiaryColor: colour('--surface'),
-      primaryColor: colour('--code'),
-      primaryTextColor: colour('--ink'),
-      titleColor: colour('--ink'),
-      noteTextColor: colour('--ink'),
-      primaryBorderColor: colour('--accent'),
-      lineColor: colour('--muted'),
-      secondaryColor: colour('--warm'),
-      noteBkgColor: colour('--warm'),
-      noteBorderColor: colour('--line'),
-      rowOdd: colour('--surface'),
-      doneTaskBkgColor: colour('--warm'),
-      activeTaskBkgColor: colour('--selected'),
-      critBkgColor: colour('--removed'),
-      critBorderColor: colour('--danger'),
-      branchLabelColor: colour('--action-ink'),
-      pieSectionTextColor: colour('--action-ink'),
+      background: color('--surface'),
+      tertiaryColor: color('--surface'),
+      primaryColor: color('--code'),
+      primaryTextColor: color('--ink'),
+      titleColor: color('--ink'),
+      noteTextColor: color('--ink'),
+      primaryBorderColor: color('--accent'),
+      lineColor: color('--muted'),
+      secondaryColor: color('--warm'),
+      noteBkgColor: color('--warm'),
+      noteBorderColor: color('--line'),
+      rowOdd: color('--surface'),
+      doneTaskBkgColor: color('--warm'),
+      activeTaskBkgColor: color('--selected'),
+      critBkgColor: color('--removed'),
+      critBorderColor: color('--danger'),
+      branchLabelColor: color('--action-ink'),
+      pieSectionTextColor: color('--action-ink'),
       pieOpacity: '1',
-      taskTextClickableColor: colour('--ink'),
-      archGroupBorderColor: colour('--muted'),
-      archEdgeColor: colour('--muted'),
-      archEdgeArrowColor: colour('--muted'),
-      secondaryBorderColor: colour('--muted'),
-      tertiaryBorderColor: colour('--muted'),
-      wardleyEvolutionColor: colour('--danger'),
-      secondBkg: colour('--warm'),
-      labelBackground: colour('--warm'),
-      emSwimlaneBackgroundOdd: colour('--warm'),
-      emSwimlaneBackgroundStroke: colour('--line'),
-      ...Object.fromEntries(['Ui', 'Processor', 'ReadModel', 'Command', 'Event'].map(box => [`em${box}Fill`, colour('--code')])),
+      taskTextClickableColor: color('--ink'),
+      archGroupBorderColor: color('--muted'),
+      archEdgeColor: color('--muted'),
+      archEdgeArrowColor: color('--muted'),
+      secondaryBorderColor: color('--muted'),
+      tertiaryBorderColor: color('--muted'),
+      wardleyEvolutionColor: color('--danger'),
+      secondBkg: color('--warm'),
+      labelBackground: color('--warm'),
+      emSwimlaneBackgroundOdd: color('--warm'),
+      emSwimlaneBackgroundStroke: color('--line'),
+      ...Object.fromEntries(['Ui', 'Processor', 'ReadModel', 'Command', 'Event'].map(box => [`em${box}Fill`, color('--code')])),
       cynefin: {
-        complexBg: colour('--selected'),
-        complicatedBg: colour('--code'),
-        clearBg: colour('--added'),
-        chaoticBg: colour('--removed'),
-        confusionBg: colour('--warm'),
-        cliffColor: colour('--danger'),
+        complexBg: color('--selected'),
+        complicatedBg: color('--code'),
+        clearBg: color('--added'),
+        chaoticBg: color('--removed'),
+        confusionBg: color('--warm'),
+        cliffColor: color('--danger'),
       },
       xyChart: { plotColorPalette: fills.join() },
       packet: {
-        startByteColor: colour('--ink'),
-        endByteColor: colour('--ink'),
-        labelColor: colour('--ink'),
-        titleColor: colour('--ink'),
-        blockStrokeColor: colour('--ink'),
-        blockFillColor: colour('--code'),
+        startByteColor: color('--ink'),
+        endByteColor: color('--ink'),
+        labelColor: color('--ink'),
+        titleColor: color('--ink'),
+        blockStrokeColor: color('--ink'),
+        blockFillColor: color('--code'),
       },
       ...Object.fromEntries(fills.flatMap((fill, i) =>
-        [['pie' + (i + 1), fill], ['venn' + (i + 1), fill], ['git' + i, fill], ['cScale' + i, colour('--line')]])),
+        [['pie' + (i + 1), fill], ['venn' + (i + 1), fill], ['git' + i, fill], ['cScale' + i, color('--line')]])),
       useGradient: false,
       dropShadow: 'none',
     },
@@ -78,7 +78,7 @@ export async function renderDiagrams(figures: HTMLElement[]) {
       const { svg } = await mermaid.render('wenpad-diagram-' + ++next, figure.dataset.mermaid ?? '');
       figure.innerHTML = svg;
     } catch {
-      // The coloured source already inside the figure stays visible.
+      // The colored source already inside the figure stays visible.
     }
   }
 }

@@ -48,7 +48,7 @@ const actions = {
   openFolder: openFolderCommand,
   openRecentFolder: (id: string) => void openRecentFolder(id),
   remove: (id: string) => void removeRecent(id),
-  favourite: (id: string, favourite: boolean) => void favouriteRecent(id, favourite),
+  favorite: (id: string, favorite: boolean) => void favoriteRecent(id, favorite),
   rename: (id: string) => void renameRecent(id).catch(notice),
   deleteFile: (id: string) => void deleteRecent(id).catch(notice),
   removeFolder: (id: string) => void hideFolder(id).then(() => navigate({ screen: 'home' })),
@@ -85,7 +85,7 @@ async function transition(action: () => Promise<void>, { flush = true } = {}) {
   try {
     if (!(await settle())) return;
     root.inert = true;
-    // A native write owns its autosave through the persisted baseline acknowledgement.
+    // A native write owns its autosave through the persisted baseline acknowledgment.
     await saving.underWay();
     if (flush && workspace && !(await workspace.document.autosave.flush())) return;
     await action();
@@ -188,7 +188,7 @@ function closeDocument(id: string) {
     let discard = false;
     if (doc.session.identity.kind === 'local' || doc.localBaseline?.source !== doc.session.current.source) {
       const result = await extensions.save?.([doc], 'close', saveTools) ?? null;
-      if (result === 'cancelled') return;
+      if (result === 'canceled') return;
       if (result === null) {
         const local = doc.session.identity.kind === 'local';
         const choice = await ask(`Close ${doc.title}?`,
@@ -221,10 +221,10 @@ async function removeRecent(id: string) {
   await deleteDraft(id);
   await refreshHome();
 }
-/** Home's Favourite switch. An open document changes through its own autosave, which owns its stored draft. */
-async function favouriteRecent(id: string, favourite: boolean) {
+/** Home's Favorite switch. An open document changes through its own autosave, which owns its stored draft. */
+async function favoriteRecent(id: string, favorite: boolean) {
   const open = documents.get(id);
-  await (open ? open.autosave.updateMetadata({ favourite }) : updateDraft(id, { favourite }));
+  await (open ? open.autosave.updateMetadata({ favorite }) : updateDraft(id, { favorite }));
   await refreshHome();
 }
 /** Home's Rename…, as File › Rename does it: on disk in a folder, else the name Save as uses.
@@ -251,7 +251,7 @@ async function deleteRecent(id: string) {
   await refreshHome();
 }
 /** Redraws Home after a file action where it was: focus back on the control that had it, or the nearest that is left
- * (focusTargets), at the same place on screen, though Favourites above it may have grown or shrunk. A dialog the action
+ * (focusTargets), at the same place on screen, though Favorites above it may have grown or shrunk. A dialog the action
  * opened returns focus by itself, and the page keeps its scroll position. */
 async function refreshHome() {
   if (current.screen !== 'home') return;
@@ -391,7 +391,7 @@ async function createFolder(source: FolderSource, path: string): Promise<string 
     return (await source.createFolder(path)) === 'exists' ? taken(source, path) : null;
   } catch (error) { return errorText(error); }
 }
-/** Rename or move a file in a folder. Its draft, version history and favourite follow it;
+/** Rename or move a file in a folder. Its draft, version history and favorite follow it;
  * links are not rewritten. Resolves with a failure reason, or null. */
 async function moveFile(source: FolderSource, from: string, to: string): Promise<string | null> {
   // Rename with the name unchanged.

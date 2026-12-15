@@ -14,7 +14,7 @@ export function newDraft(
 ): DraftRecord {
   const id = crypto.randomUUID();
   return { id, identity: { kind: 'local', id }, current: { source, revision: 0 }, title, fileType,
-    favourite: false, localBaseline: null, lastOpened: Date.now(), storageRevision: 0 };
+    favorite: false, localBaseline: null, lastOpened: Date.now(), storageRevision: 0 };
 }
 /** A copy of the document, only in this app, titled "name (suffix).ext". */
 export function copyOf(doc: OpenDocument, suffix: string) {
@@ -33,7 +33,7 @@ export function retain(record: DraftRecord) {
     autosave: new DraftAutosave(session, record),
     get title() { return this.autosave.metadata.title; },
     get fileType() { return this.autosave.metadata.fileType; },
-    get favourite() { return this.autosave.metadata.favourite; },
+    get favorite() { return this.autosave.metadata.favorite; },
     get localBaseline() { return this.autosave.metadata.localBaseline; },
     mode: 'markdown',
     fileStatus: '',

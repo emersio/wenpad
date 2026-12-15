@@ -3,8 +3,8 @@ export async function renderPreviewExtras(container: HTMLElement): Promise<void>
   const jobs: Promise<void>[] = [];
   const emoji = textNodes(container, 'code,pre').filter(node => /:[a-z0-9_+-]+:/.test(node.data));
   if (emoji.length) jobs.push(import('./preview-emoji').then(module => module.replaceEmoji(emoji)));
-  const maths = [...container.querySelectorAll<HTMLElement>('[data-math]')];
-  if (maths.length) jobs.push(import('./preview-math').then(module => module.renderMath(maths)));
+  const math = [...container.querySelectorAll<HTMLElement>('[data-math]')];
+  if (math.length) jobs.push(import('./preview-math').then(module => module.renderMath(math)));
   const diagrams = [...container.querySelectorAll<HTMLElement>('.preview-diagram[data-mermaid]')];
   if (diagrams.length) jobs.push(import('./preview-diagrams').then(module => module.renderDiagrams(diagrams)));
   const frontMatter = container.querySelector<HTMLElement>('pre[data-front-matter]');

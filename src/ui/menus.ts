@@ -51,7 +51,7 @@ function insertionActions(controller: WenPadController, controls: EditorControls
     ({ id, label, menu: 'Insert/Elements', tip, run: () => { controller.insertElement({ kind }); }, state });
   const imageCommand = (id: string, label: string, run: () => void): Action =>
     ({ id, label, menu: 'Format/Image', run, state: image });
-  const aligns = { left: 'Align image left', center: 'Centre image', right: 'Align image right' };
+  const aligns = { left: 'Align image left', center: 'Center image', right: 'Align image right' };
   const types = ['markdown', 'javascript', 'typescript', 'html', 'css', 'json', 'yaml'] as const;
   return [
     { id: 'device-image', label: 'From device…', menu: 'Insert/Image',
@@ -76,7 +76,7 @@ function insertionActions(controller: WenPadController, controls: EditorControls
     direct('comment-stub', 'Comment', 'comment', "Inserts a comment stub in this file's language.", () =>
       ({ disabled: !controller.isEditable() || ['text', 'json', 'unknown'].includes(fileType()) })),
     element('alert', 'Alert…', 'alert'),
-    direct('math', 'Math', 'math', 'Inserts maths source; Preview typesets it.'),
+    direct('math', 'Math', 'math', 'Inserts math source; Preview typesets it.'),
     direct('diagram', 'Diagram', 'diagram', 'Inserts a Mermaid diagram; Preview draws it.'),
     imageCommand('image-size', 'Size…', () => controls.openInsert('imageSize')),
     imageCommand('image-reset', 'Reset size', () => { controller.transformImage({ reset: true }); }),

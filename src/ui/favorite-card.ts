@@ -12,13 +12,13 @@ const previewTags = [
   'blockquote', 'ul', 'ol', 'li', 'hr', 'table', 'thead', 'tbody', 'tr', 'th', 'td',
 ];
 
-/** A favourite's card: its preview and caption open the file, and `more` is its ⋯. */
-export function favouriteCard(row: DraftSummary, open: () => void, more: HTMLElement): HTMLElement {
-  const preview = el('div', { className: 'favourite-preview', ariaHidden: 'true' });
+/** A favorite's card: its preview and caption open the file, and `more` is its ⋯. */
+export function favoriteCard(row: DraftSummary, open: () => void, more: HTMLElement): HTMLElement {
+  const preview = el('div', { className: 'favorite-preview', ariaHidden: 'true' });
   const type = row.fileType;
   const source = row.previewSource ?? '';
   if (!source.trim()) {
-    preview.classList.add('favourite-preview-empty');
+    preview.classList.add('favorite-preview-empty');
     preview.textContent = row.previewSource === undefined ? 'Preview unavailable' : 'Empty file';
   } else if (type === 'markdown') {
     const html = new Renderer({ softbreak: ' ' }).render(markdownNodes(source)[0]);
@@ -29,10 +29,10 @@ export function favouriteCard(row: DraftSummary, open: () => void, more: HTMLEle
     if (!preview.textContent?.trim()) preview.textContent = 'Open file to preview';
   } else preview.append(el('pre', { textContent: source }));
 
-  const openButton = button(row.title, open, 'favourite-open');
+  const openButton = button(row.title, open, 'favorite-open');
   openButton.title = row.title;
-  return el('article', { className: 'favourite-card' },
-    el('div', { className: 'favourite-thumbnail' }, preview),
-    el('div', { className: 'favourite-caption' }, fileTile(type, row.title), openButton,
+  return el('article', { className: 'favorite-card' },
+    el('div', { className: 'favorite-thumbnail' }, preview),
+    el('div', { className: 'favorite-caption' }, fileTile(type, row.title), openButton,
       el('small', { textContent: fileDescriptor(type)?.label ?? 'File' }), more));
 }
