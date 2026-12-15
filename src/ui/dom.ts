@@ -105,7 +105,7 @@ const site = 'https://wenpad.com';
 export const legalPages = [
   ['Privacy Policy', site + '/privacy.html'],
   ['Terms of Service', site + '/terms.html'],
-  ['Third-party notices', site + '/THIRD_PARTY_NOTICES.txt'],
+  ['Third-Party Notices', site + '/THIRD_PARTY_NOTICES.txt'],
 ] as const;
 /** Send feedback, in Home's menu and the Help menu: wenpad.com's feedback page, which forwards to the issues on WenPad's repository. */
 export const feedbackPage = 'https://wenpad.com/feedback/';
