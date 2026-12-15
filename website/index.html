@@ -37,7 +37,7 @@
   <body class="site">
     <header class="site-bar">
       <a class="brand" href="/" aria-label="WenPad home"><img src="/wenpad-logo.svg" alt="" width="36" height="36"><strong>WenPad</strong></a>
-      <a class="action primary" href="/install/">Install</a>
+      <a class="action primary" href="#install">Install</a>
     </header>
     <main>
       <section class="doorway" aria-labelledby="doorway-title">
@@ -63,7 +63,7 @@
           <div class="doorway-copy">
             <h1 id="doorway-title">WenPad</h1>
             <p class="tagline">An IDE? A word processor? <br>It's just plain text.</p>
-            <a class="doorway-install" href="/install/">Install WenPad</a>
+            <a class="doorway-install" href="#install">Install WenPad</a>
           </div>
         </div>
         <div class="doorway-links">
@@ -134,12 +134,31 @@
             <div><dt>Can I work offline?</dt><dd>Yes. Everything except GitHub sign-in, clone, sync and publish works without a connection.</dd></div>
           </dl>
         </section>
-        <section class="farewell" aria-labelledby="farewell-title">
-          <div class="door">
-            <img class="door-logo" src="/wenpad-logo.svg" alt="" width="900" height="900">
-            <a class="ring" href="/install/" aria-label="Install WenPad"><span>Install</span><span>WenPad</span><svg class="app-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></a>
+        <section class="install-band" id="install" aria-labelledby="install-title">
+          <div class="install-band-text">
+            <h2 id="install-title">Install WenPad</h2>
+            <p>The Microsoft Store and Flatpak install it and keep it up to date.</p>
+            <div class="install-cards">
+              <section class="install-card" data-card="windows" aria-labelledby="windows-title">
+                <h3 id="windows-title">Windows</h3>
+                <p>Windows 10 (version 1903 or later) or Windows 11, 64-bit.</p>
+                <p class="install-actions"><a class="action primary" data-main href="https://apps.microsoft.com/detail/9N5TJDKJHTXD" target="_blank" rel="noopener noreferrer">Get it from Microsoft Store</a></p>
+              </section>
+              <section class="install-card" data-card="linux" aria-labelledby="linux-title">
+                <h3 id="linux-title">Linux</h3>
+                <p>64-bit (x86_64), as a Flatpak.</p>
+                <div class="install-terminal">
+                  <small>In a terminal:</small>
+                  <div class="install-command">
+                    <code tabindex="0">flatpak install --user https://emersio.github.io/packages/flatpak/wenpad.flatpakref</code>
+                    <button type="button" class="install-copy" aria-label="Copy command" title="Copy command"><svg class="app-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg></button>
+                  </div>
+                  <p class="install-status" role="status" aria-live="polite"></p>
+                </div>
+                <p class="install-actions"><a class="action" data-main href="https://emersio.github.io/packages/flatpak/wenpad.flatpakref" target="_blank" rel="noopener noreferrer">Download Flatpak</a></p>
+              </section>
+            </div>
           </div>
-          <div class="farewell-text"><h2 id="farewell-title">Bring a file. <br>Start writing.</h2><p>No account needed.</p></div>
         </section>
       </div>
     </main>

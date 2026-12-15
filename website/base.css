@@ -285,8 +285,8 @@ a:has(> .app-icon) {
 .brand img {
   flex-shrink: 0;
 }
-/* A faint editor window describing WenPad in YAML, behind the words on Home, the landing and the install page: well clear
-   of them (a 64–140px gap that grows with the window) and running off the edge. --snippet-after is how wide they run. */
+/* A faint editor window describing WenPad in YAML, behind the words on Home and the landing: well clear of them (a
+   64–140px gap that grows with the window) and running off the edge. --snippet-after is how wide they run. */
 .snippet {
   position: absolute;
   top: 28px;
