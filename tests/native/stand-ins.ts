@@ -49,7 +49,7 @@ export const useGitStand = (overrides: Partial<Git> = {}) => useGit({
 export function useGitHubStand(overrides: Partial<GitHub> = {}) {
   const stand: GitHub = {
     deviceCode: vi.fn(async () => ({ userCode: 'WDJB-MJHT', verificationUri: 'https://github.com/login/device', expiresIn: 900 })),
-    deviceWait: vi.fn(async () => ({ kind: 'cancelled' as const })),
+    deviceWait: vi.fn(async () => ({ kind: 'canceled' as const })),
     cancelSignIn: vi.fn(async () => {}),
     account: vi.fn(async () => null),
     signOut: vi.fn(async () => {}),

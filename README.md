@@ -17,9 +17,9 @@ WenPad has no accounts of its own; it can sign in to GitHub to sync repositories
 - **Sync with GitHub.** Sign in to GitHub to clone, sync and publish your repositories. Your files go to GitHub only
   when you sync or publish.
 - **Write, then preview.** Format Markdown from the toolbar, then switch to Preview to read the finished page, with
-  tables, maths, diagrams and emoji. Preview never changes your source.
+  tables, math, diagrams and emoji. Preview never changes your source.
 - **More than Markdown.** Plain text, JSON, YAML, HTML, CSS, JavaScript and TypeScript open with their own syntax
-  colours.
+  colors.
 - **Bring the whole folder.** Open a folder, find the file you need and save each one back where it came from.
 - **Nothing gets lost.** Unsaved changes wait on your device until you save. Diff shows what changed since your last
   save, and version history keeps your recent saves so you can compare or restore them.
@@ -74,13 +74,13 @@ version lives in `package.json`, and each release needs a matching `<release>` e
 | `src-tauri/` | The [Tauri](https://tauri.app) app, in Rust: files on disk, git, GitHub and the saved state |
 | `website/` | The site at [wenpad.com](https://wenpad.com/) |
 
-## Licence
+## License
 
-WenPad's own code is released under the MIT Licence; see [LICENSE](LICENSE).
+WenPad's own code is released under the MIT License; see [LICENSE](LICENSE).
 
 ## Attribution
 
 WenPad's editor incorporates and adapts source from TOAST UI Editor and its parser, together with material from other
-open-source projects. Required copyright, licence and attribution notices are in
+open-source projects. Required copyright, license and attribution notices are in
 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). Its sections for the desktop app's libraries are generated with
 [cargo-about](https://github.com/EmbarkStudios/cargo-about).

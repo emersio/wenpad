@@ -32,7 +32,7 @@ export function listenForPrint(controller: WenPadController, doc: OpenDocument, 
   }, { signal });
   window.addEventListener('afterprint', () => rendered()?.remove(), { signal });
 }
-/** Native beforeprint is synchronous: the text renders at once; maths, diagrams and emoji finish later. */
+/** Native beforeprint is synchronous: the text renders at once; math, diagrams and emoji finish later. */
 async function preparePrint(controller: WenPadController, doc: OpenDocument) {
   const markdown = doc.fileType === 'markdown';
   const source = doc.session.current.source;

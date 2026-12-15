@@ -24,9 +24,9 @@
   --icon: 20px;
   --gutter: max(48px, calc((100% - 1120px) / 2));
 }
-/* The light palette, also pinned on favourite thumbnails and printed files, which stay light in dark appearance. */
+/* The light palette, also pinned on favorite thumbnails and printed files, which stay light in dark appearance. */
 :root,
-.favourite-thumbnail,
+.favorite-thumbnail,
 #print-file {
   --bg: #f4efe6;
   --surface: #fbf8f2;
@@ -198,7 +198,7 @@ input:focus-visible,
 select:focus-visible {
   outline-offset: 0;
 }
-/* WebKit repaints an opaque selection colour, so this one is just short of opaque. */
+/* WebKit repaints an opaque selection color, so this one is just short of opaque. */
 ::selection {
   background: color-mix(in srgb, var(--selected) 99%, transparent);
   color: var(--ink);

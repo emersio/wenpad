@@ -1,13 +1,13 @@
 import type { Action } from './menus';
 
 // Row keys are existing action IDs or submenu names. Layout never changes the
-// action catalogue, so command search and each command's behaviour stay intact.
+// action catalog, so command search and each command's behavior stay intact.
 const sections: Record<string, readonly (readonly string[])[]> = {
   File: [
     ['home', 'New', 'Open', 'make-copy'],
     ['Email'],
     ['save', 'save-as', 'sync', 'version-history'],
-    ['rename', 'move', 'delete-file', 'favourite'],
+    ['rename', 'move', 'delete-file', 'favorite'],
     ['details', 'copy-path', 'print', 'download-pdf', 'close'],
   ],
   Edit: [['undo', 'redo'], ['cut', 'copy', 'paste'], ['selectAll', 'deleteSelection', 'Lines'], ['find']],

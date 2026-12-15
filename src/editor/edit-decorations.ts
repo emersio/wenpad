@@ -13,7 +13,7 @@ import { createProjection, markdownNodes } from './source-projection';
 /** Adds a decoration over a range of the source. */
 type Inline = (from: number, to: number, attrs: Record<string, string>) => void;
 
-/** Edit's decorations: code colours, Markdown emphasis, spelling, links and visible whitespace. */
+/** Edit's decorations: code colors, Markdown emphasis, spelling, links and visible whitespace. */
 export function editDecorations(
   doc: PMNode, fileType: FileType, display: DisplaySettings, preferences: Preferences,
 ): DecorationSet {

@@ -4,7 +4,7 @@ import { notice } from './ui/dom';
 import { signal } from './signal';
 export interface SubstitutionRule { replace: string; with: string; enabled: boolean; }
 export interface Preferences {
-  capitalise?: boolean;
+  capitalize?: boolean;
   smartQuotes?: boolean;
   continueLists?: boolean;
   showLinkDetails?: boolean;
@@ -17,13 +17,13 @@ export interface Preferences {
   documentZoom?: number;
   menusHidden?: boolean;
   theme?: Theme;
-  /** Home: whether Favourites and the recent folders show, and how many recent files are listed (all when unset). */
-  homeFavourites?: boolean;
+  /** Home: whether Favorites and the recent folders show, and how many recent files are listed (all when unset). */
+  homeFavorites?: boolean;
   homeFolders?: boolean;
   homeRecentLimit?: 10 | 25 | 'all';
-  /** Home: Favourites as cards or rows, and their order (last opened, newest first, when unset). */
-  homeFavouritesView?: 'grid' | 'list';
-  homeFavouritesSort?: 'title-asc' | 'title-desc' | 'opened-desc' | 'opened-asc';
+  /** Home: Favorites as cards or rows, and their order (last opened, newest first, when unset). */
+  homeFavoritesView?: 'grid' | 'list';
+  homeFavoritesSort?: 'title-asc' | 'title-desc' | 'opened-desc' | 'opened-asc';
   lineNumbers?: boolean;
   showComments?: boolean;
   syntaxHighlighting?: boolean;

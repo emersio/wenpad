@@ -39,9 +39,9 @@ test('no unsaved files closes without asking', async () => {
   expect(event.preventDefault).not.toHaveBeenCalled();
 });
 
-test('cancelling keeps the window open', async () => {
+test('canceling keeps the window open', async () => {
   app.unsavedFiles.mockReturnValue(docs);
-  saveAll.mockResolvedValue('cancelled');
+  saveAll.mockResolvedValue('canceled');
   const event = await close();
   expect(saveAll).toHaveBeenCalledWith(docs, 'quit', app.saveTools);
   expect(event.preventDefault).toHaveBeenCalledOnce();

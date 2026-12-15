@@ -12,10 +12,10 @@ const optionLabels: [Option, string][] = [
   ['caseSensitive', 'Match case'], ['wholeWord', 'Whole word'], ['regex', 'Regular expression'],
 ];
 /**
- * Find and replace as Windows 11 Notepad lays it out: a card over the top centre of the text. The first row holds the
+ * Find and replace as Windows 11 Notepad lays it out: a card over the top center of the text. The first row holds the
  * chevron that shows Replace, the find field with the count inside it, ↓ and ↑, the options and ✕; Replace takes the
  * second row.
- * Replace and regular expressions work on the source, so Preview and Diff grey them out.
+ * Replace and regular expressions work on the source, so Preview and Diff gray them out.
  */
 export class FindBar {
   readonly element = el('section', { className: 'find-bar', hidden: true, ariaLabel: name });
@@ -115,7 +115,7 @@ export class FindBar {
     for (const b of this.replaces) b.disabled = !this.matches.length || !this.snapshot?.editable;
     for (const b of this.moves) b.disabled = !this.matches.length;
   }
-  /** Edit allows Replace and regular expressions; Preview and Diff grey out the chevron and the option. */
+  /** Edit allows Replace and regular expressions; Preview and Diff gray out the chevron and the option. */
   private showView(edit: boolean) {
     this.edit = edit;
     if (!edit) this.options.regex = false;

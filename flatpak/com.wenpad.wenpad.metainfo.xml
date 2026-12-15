@@ -16,8 +16,8 @@
       format with a toolbar you already know, and save straight back to the file it came from.
     </p>
     <ul>
-      <li>Write Markdown, then switch to Preview to read the finished page, with tables, maths, diagrams and emoji</li>
-      <li>Plain text, JSON, YAML, HTML, CSS, JavaScript and TypeScript open with their own syntax colours</li>
+      <li>Write Markdown, then switch to Preview to read the finished page, with tables, math, diagrams and emoji</li>
+      <li>Plain text, JSON, YAML, HTML, CSS, JavaScript and TypeScript open with their own syntax colors</li>
       <li>Open a folder, find the file you need and save each one back where it came from</li>
       <li>Unsaved changes are kept until you save; Diff shows what changed, and version history keeps your recent saves</li>
     </ul>

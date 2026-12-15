@@ -64,7 +64,7 @@ test('an edit made while a save is in flight stays unsaved, and the baseline is 
   expect(doc.fileStatus).toBe('Later edits are not saved yet.');
 });
 
-test('a cancelled Save as leaves no baseline and keeps the text', async () => {
+test('a canceled Save as leaves no baseline and keeps the text', async () => {
   const doc = retain(newDraft({ source: 'only here', title: 'notes.md' }));
   opened.push(doc);
   const { writeFile } = savingOf(doc);

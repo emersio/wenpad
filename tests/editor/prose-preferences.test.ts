@@ -40,8 +40,8 @@ describe('device prose preferences',()=>{
   expect(ruleError('',[])).toContain('literal');expect(ruleError('a',[rule('a','b')])).toContain('unique');
   expect(ruleError('A',[rule('a','b')])).toBe('');expect(ruleError(' ',[])).toBe('');
  });
- it('capitalises conservative starts and types smart quotes without changing protected literals or pasted text',()=>{
-  const p={capitalise:true,smartQuotes:true};
+ it('capitalizes conservative starts and types smart quotes without changing protected literals or pasted text',()=>{
+  const p={capitalize:true,smartQuotes:true};
   const typed=(source:string,text:string,type:'markdown'|'javascript'='markdown')=>proseTypedCharacter(source,{anchor:source.length,head:source.length},type,text,p);
   expect(typed('','a')).toBe('A');expect(typed('Hello. ','w')).toBe('W');expect(typed('Hello ','w')).toBe('w');expect(typed('# ','h')).toBe('H');
   expect(typed('Hello. ','é')).toBe('É');expect(typed('','ж')).toBe('Ж');expect(typed('# ','ö')).toBe('Ö');expect(typed('Hello ','é')).toBe('é');

@@ -9,7 +9,7 @@ export function askBeforeQuitting() {
     const docs = unsavedFiles();
     if (!docs.length) return;
     const result = await saveAll(docs, 'quit', saveTools);
-    if (result === 'cancelled') event.preventDefault();
+    if (result === 'canceled') event.preventDefault();
     else if (result === 'discarded') for (const doc of docs) await discardChanges(doc);
   });
 }

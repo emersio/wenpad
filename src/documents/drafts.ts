@@ -9,7 +9,7 @@ import { signal } from '../signal';
 interface DraftMetadata {
   title: string;
   fileType: FileType;
-  favourite: boolean;
+  favorite: boolean;
   localBaseline: SavedBaseline | null;
 }
 export interface DraftRecord extends DraftMetadata {
@@ -21,7 +21,7 @@ export interface DraftRecord extends DraftMetadata {
 }
 export type DraftSummary = Pick<
   DraftRecord,
-  'id' | 'identity' | 'title' | 'lastOpened' | 'fileType' | 'favourite'
+  'id' | 'identity' | 'title' | 'lastOpened' | 'fileType' | 'favorite'
 > & { previewSource?: string; unsaved: boolean };
 export type DraftWrite =
   | { kind: 'saved'; storageRevision: number }
@@ -36,10 +36,10 @@ export async function listRecent(): Promise<DraftSummary[]> {
   const rows = await store.all<DraftRecord>('documents');
   return rows
     .sort((a, b) => b.lastOpened - a.lastOpened)
-    .map(({ id, identity, title, lastOpened, fileType, favourite, current, localBaseline }) => ({
-      fileType, favourite,
-      // Home only needs a bounded excerpt of visible favourites, not every file body.
-      previewSource: favourite ? current.source.slice(0, 2000) : undefined,
+    .map(({ id, identity, title, lastOpened, fileType, favorite, current, localBaseline }) => ({
+      fileType, favorite,
+      // Home only needs a bounded excerpt of visible favorites, not every file body.
+      previewSource: favorite ? current.source.slice(0, 2000) : undefined,
       id, identity, title, lastOpened,
       unsaved: identity.kind === 'local' || current.source !== localBaseline?.source,
     }));
@@ -59,8 +59,8 @@ export function moveDraft(sourceId: string, from: string, to: string, toSourceId
     fileType: fileTypeForName(to), storageRevision: row.storageRevision + 1,
   } : undefined);
 }
-/** Change a stored draft that no open document holds: its name and type, or whether it is a favourite. */
-export async function updateDraft(id: string, patch: Partial<Pick<DraftRecord, 'title' | 'fileType' | 'favourite'>>) {
+/** Change a stored draft that no open document holds: its name and type, or whether it is a favorite. */
+export async function updateDraft(id: string, patch: Partial<Pick<DraftRecord, 'title' | 'fileType' | 'favorite'>>) {
   const row = await store.get<DraftRecord>('documents', id);
   if (!row) return;
   const { storageRevision } = row;
@@ -167,8 +167,8 @@ export class DraftAutosave {
     record: DraftMetadata & Pick<DraftRecord, 'storageRevision'>,
     private save: typeof saveDraft = saveDraft
   ) {
-    const { title, fileType, favourite, localBaseline } = record;
-    this.metadataValue = { title, fileType, favourite, localBaseline };
+    const { title, fileType, favorite, localBaseline } = record;
+    this.metadataValue = { title, fileType, favorite, localBaseline };
     this.storageRevision = record.storageRevision;
     this.unsubscribe = session.subscribe(() => {
       if (this.status.kind !== 'conflict' && this.status.kind !== 'error')

@@ -95,7 +95,7 @@ it('rejects image formatting in comments, raw/literal regions and unsafe destina
     for (const source of ['<!-- <img src="https://x/a.png"> -->', '<script>const x="<img src=\"https://x/a.png\">";</script>', '`<img src="https://x/a.png">`', '![x](javascript:alert(1))'])
         expect(imageContext(source, at(source.indexOf('img') >= 0 ? source.indexOf('img') + 2 : 3))).toBeNull();
 });
-it('supports the complete contextual row/column/alignment catalogue in a single bounded table span',()=>{
+it('supports the complete contextual row/column/alignment catalog in a single bounded table span',()=>{
  const source='lead\r\n| A | B |\r\n| --- | --- |\n| a | b |\r\n| c | d |\n\nend',selection=at(source.indexOf(' b ')+1);
  expect(transformTable(source,selection,'addRowToUp')?.source).toContain('| --- | --- |\n|  |  |\r\n| a | b |');
  expect(transformTable(source,selection,'addRowToDown')?.source).toContain('| a | b |\r\n|  |  |\r\n| c | d |');
@@ -148,30 +148,30 @@ it('decodes image attributes using attribute-context entity rules',()=>{
 });
 describe('image and link commands replace exactly the element', () => {
     const img = '<img src="a.png" alt="logo" align="center">';
-    const centre = (s: string) => transformImage(s, at(s.indexOf('logo')), { align: 'center' })?.source;
+    const center = (s: string) => transformImage(s, at(s.indexOf('logo')), { align: 'center' })?.source;
     const relink = (s: string, caret: number) => {
         const c = linkContext(s, at(caret))!;
         return insertElement(s, { anchor: c.from, head: c.to }, 'markdown', { kind: 'link', url: '/new', text: c.alt })?.source;
     };
     it('in underlined, spaced, indented, quoted and listed headings', () => {
-        expect(centre('![logo](a.png) Title\n=====')).toBe(`${img} Title\n=====`);
+        expect(center('![logo](a.png) Title\n=====')).toBe(`${img} Title\n=====`);
         expect(relink('Read the [docs](/d) first\n---', 12)).toBe('Read the [docs](</new>) first\n---');
         for (const prefix of ['##  ', ' # ', '> # ', '- # '])
-            expect(centre(prefix + '![logo](a.png)'), prefix).toBe(prefix + img);
+            expect(center(prefix + '![logo](a.png)'), prefix).toBe(prefix + img);
     });
     it('after a link or HTML tag wrapping inside a quote, and on the wrapped link', () => {
-        expect(centre('> See [a](\n> /u) and ![logo](a.png)')).toBe(`> See [a](\n> /u) and ${img}`);
-        expect(centre('> See <span\n> title="x">a</span> and ![logo](a.png)')).toBe(`> See <span\n> title="x">a</span> and ${img}`);
+        expect(center('> See [a](\n> /u) and ![logo](a.png)')).toBe(`> See [a](\n> /u) and ${img}`);
+        expect(center('> See <span\n> title="x">a</span> and ![logo](a.png)')).toBe(`> See <span\n> title="x">a</span> and ${img}`);
         expect(relink('> See [a](\n> /u) and more', 7)).toBe('> See [a](</new>) and more');
     });
     it('after an escaped pipe in a table cell and a leading Unicode space', () => {
-        expect(centre('| h |\n| - |\n| a \\| ![logo](a.png) |')).toBe(`| h |\n| - |\n| a \\| ${img} |`);
+        expect(center('| h |\n| - |\n| a \\| ![logo](a.png) |')).toBe(`| h |\n| - |\n| a \\| ${img} |`);
         for (const space of ['\u00a0', '\u3000'])
-            expect(centre(space + '![logo](a.png)')).toBe(space + img);
+            expect(center(space + '![logo](a.png)')).toBe(space + img);
     });
     it('directly after a reference definition', () => {
         const s = '[r]: /url\nHe said "hi" ![logo](a.png)\nand then the text continues here';
-        expect(centre(s)).toBe(s.replace('![logo](a.png)', img));
+        expect(center(s)).toBe(s.replace('![logo](a.png)', img));
         expect(imageContext(s, at(s.indexOf('continues')))).toBeNull();
     });
 });

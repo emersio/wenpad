@@ -1,4 +1,4 @@
-/* Find floats as a card over the top centre of the text, under the view switch, without moving the text. */
+/* Find floats as a card over the top center of the text, under the view switch, without moving the text. */
 .find-bar {
   position: sticky;
   top: 0;

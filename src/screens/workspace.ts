@@ -23,7 +23,7 @@ import { versionHistoryButton } from '../ui/version-history';
 import { openFileRow } from './open-files';
 import { listenForPrint, printDocument } from './print';
 import {
-  copyablePath, copyPath, modeNames, openHistory, showDetails, toggleFavourite, workspaceCommands,
+  copyablePath, copyPath, modeNames, openHistory, showDetails, toggleFavorite, workspaceCommands,
   type WorkspaceActions,
 } from './workspace-commands';
 import { wireFolder } from './workspace-folder';
@@ -73,7 +73,7 @@ export class Workspace {
     this.part('#controls').append(this.controls.element);
     this.part('.writing-column').prepend(this.find.element);
     this.applyDisplay();
-    // Diagrams take the appearance's colours; most preference changes leave it as it was.
+    // Diagrams take the appearance's colors; most preference changes leave it as it was.
     let appearance = prefs.appearance;
     this.subscriptions.push(prefs.subscribe(() => {
       this.applyPreferences();
@@ -92,7 +92,7 @@ export class Workspace {
       // A tap outside the header closes the phone menu row, as menus and drawers already dismiss.
       onDocumentClick([this.part('.workspace-header')], () => this.showPhoneMenus(false)),
       this.controller.subscribeMode(mode => { doc.mode = mode; this.find.changed(); this.update(); }),
-      this.controller.subscribeToolbar(() => { this.updateCaret(); this.centreCaret(); }),
+      this.controller.subscribeToolbar(() => { this.updateCaret(); this.centerCaret(); }),
       this.controller.subscribeNotice(notice),
       doc.session.subscribe(() => { this.update(); this.find.changed(); }),
       doc.autosave.subscribe(status => this.showDraftStatus(status))
@@ -123,8 +123,8 @@ export class Workspace {
     const doc = this.document, actions = this.actions, identity = this.identity;
     const title = Object.assign(button(doc.title, () => this.rename(doc)),
       { id: 'document-title', title: 'Rename file' });
-    const favourite = Object.assign(iconButton('star', 'Add favourite', () => toggleFavourite(doc)),
-      { id: 'favourite' });
+    const favorite = Object.assign(iconButton('star', 'Add favorite', () => toggleFavorite(doc)),
+      { id: 'favorite' });
     const detailsButton = Object.assign(
       iconButton('info-circle', 'File details', () => showDetails(doc)), { id: 'details' });
     const copy = Object.assign(iconButton('folder-symlink', 'Copy path', () => copyPath(doc)),
@@ -140,7 +140,7 @@ export class Workspace {
     const header = el('header',
       { id: 'workspace-header', className: 'workspace-header', innerHTML: brand(true) },
       el('div', { className: 'document-identity' },
-        el('div', { className: 'document-title-row' }, title, favourite, detailsButton, copy)),
+        el('div', { className: 'document-title-row' }, title, favorite, detailsButton, copy)),
       el('div', { className: 'workspace-header-actions' }, history,
         el('div', { className: 'save-split' }, save),
         menusToggle));
@@ -217,7 +217,7 @@ export class Workspace {
     this.part('.workspace-header').classList.toggle('menus-open', open);
     this.part('#menus-toggle').setAttribute('aria-expanded', String(open));
   }
-  /** Comments, syntax colours, whitespace and wrapping, from the saved preferences. */
+  /** Comments, syntax colors, whitespace and wrapping, from the saved preferences. */
   applyDisplay() {
     this.controller.setDisplaySettings(Object.fromEntries(Object.entries(defaultDisplay)
       .map(([key, value]) => [key, this.prefs.value[key as keyof DisplaySettings] ?? value])));
@@ -239,15 +239,15 @@ export class Workspace {
     this.updateStatistics();
   }
   private showDraftStatus(status: DraftStatus) {
-    const doc = this.document, title = this.part('#document-title'), star = this.part('#favourite');
+    const doc = this.document, title = this.part('#document-title'), star = this.part('#favorite');
     this.controller.setBaseline(doc.localBaseline);
     // A new title also renames the file in Open Files.
     if (title.textContent !== doc.title) { title.textContent = doc.title; this.renderDocuments(); }
     title.setAttribute('aria-label', 'Rename ' + doc.title);
     document.title = doc.title + ' — WenPad';
-    const favourite = doc.favourite ? 'Remove favourite' : 'Add favourite';
-    star.replaceChildren(icon(doc.favourite ? 'star-filled' : 'star'));
-    Object.assign(star, { ariaLabel: favourite, ariaPressed: `${doc.favourite}`, title: favourite });
+    const favorite = doc.favorite ? 'Remove favorite' : 'Add favorite';
+    star.replaceChildren(icon(doc.favorite ? 'star-filled' : 'star'));
+    Object.assign(star, { ariaLabel: favorite, ariaPressed: `${doc.favorite}`, title: favorite });
     this.part('#copy-path').hidden = copyablePath(doc) === null;
     this.part('#draft-status').textContent = status.kind === 'error'
       ? 'Draft could not be saved on this device. ' + status.message : draftStatusText[status.kind];
@@ -336,7 +336,7 @@ export class Workspace {
     output.textContent = caret ? `Ln ${caret.line}, Col ${caret.column}` : '';
   }
   /** Typewriter scrolling: in Focus mode the typing line stays in the middle of the writing column. */
-  private centreCaret() {
+  private centerCaret() {
     if (!this.focus) return;
     const top = this.controller.caretTop();
     if (top === null) return;
@@ -366,7 +366,7 @@ export class Workspace {
     this.part('#repository-toggle').setAttribute('aria-expanded', String(this.right && !this.focus));
     this.part('#focus-toggle').replaceChildren(icon(this.focus ? 'minimize' : 'focus-2'),
       this.focus ? 'Exit focus' : 'Focus');
-    this.centreCaret();
+    this.centerCaret();
   }
   restoreScroll() { this.part('.writing-column').scrollTop = this.document.scrollTop ?? 0; }
   dispose() {

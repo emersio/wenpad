@@ -27,7 +27,7 @@ export const commandRegistry = {
   orderedList: { label: 'Numbered list', menu: 'Format/Lists', state: 'orderedList' },
   taskList: { label: 'Task list', menu: 'Format/Lists', state: 'taskList' },
   alignLeft: { label: 'Align left', menu: 'Format/Align and indent' },
-  alignCenter: { label: 'Centre', menu: 'Format/Align and indent' },
+  alignCenter: { label: 'Center', menu: 'Format/Align and indent' },
   alignRight: { label: 'Align right', menu: 'Format/Align and indent' },
   alignJustify: { label: 'Justify', menu: 'Format/Align and indent' },
   indent: { label: 'Indent', menu: 'Format/Align and indent' },

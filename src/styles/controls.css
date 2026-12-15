@@ -21,7 +21,7 @@
 .home-header > .home-menu-trigger,
 .home-drawer .home-drawer-close,
 .file-more,
-.favourite-tools > button,
+.favorite-tools > button,
 #version-history,
 .workspace-toolbar .toolbar-menu-toggle,
 .preferences-dialog .preferences-icon-button,
@@ -98,7 +98,7 @@
 }
 /* Names cut short to one line. */
 .recent-open,
-.favourite-open,
+.favorite-open,
 .recent-folder > span,
 .open-document-name,
 .open-headings button,
@@ -121,7 +121,7 @@
   border-radius: 50%;
   background: var(--accent);
 }
-/* Switches, on the accent when on, with a 3:1 edge when off: an option in Home's menu, and Favourite in a file's ⋯. */
+/* Switches, on the accent when on, with a 3:1 edge when off: an option in Home's menu, and Favorite in a file's ⋯. */
 .home-switch,
 .menu-switch {
   position: relative;

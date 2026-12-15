@@ -39,7 +39,7 @@ export class ReadOnlyView {
       fileType === 'markdown' ? 'document-markdown' : 'document-source');
     if (fileType === 'markdown') {
       const { warnings, extras } = renderMarkdown(source, content, display, images);
-      // Maths, emoji and diagrams replace text nodes, so find offsets taken earlier are stale.
+      // Math, emoji and diagrams replace text nodes, so find offsets taken earlier are stale.
       void extras.then(() => { if (content.isConnected) this.changed(); });
       this.describe(source, fileType, display, warnings);
     } else {

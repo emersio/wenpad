@@ -191,7 +191,7 @@
 .focus-mode .workspace-tools {
   display: none;
 }
-/* Room below the last line so typewriter scrolling can centre it. */
+/* Room below the last line so typewriter scrolling can center it. */
 .focus-mode #editor {
   padding-bottom: 50vh;
 }
@@ -227,7 +227,7 @@
   line-height: 24px;
   text-align: left;
 }
-#favourite {
+#favorite {
   --icon: 18px;
   flex: 0 0 28px;
   padding: 2px 4px;
@@ -241,7 +241,7 @@
   padding: 4px;
   border: 0;
 }
-.workspace-header :where(#document-title, #favourite, #details, #copy-path) {
+.workspace-header :where(#document-title, #favorite, #details, #copy-path) {
   background: transparent;
 }
 .workspace-header .menus > details > summary {
@@ -420,8 +420,8 @@
   #workspace:not(.focus-mode) .workspace-header.menus-hidden {
     display: grid;
   }
-  /* The title needs the room; File › Add/remove favourite, Details and Copy path stay in the menu. */
-  #favourite,
+  /* The title needs the room; File › Add/remove favorite, Details and Copy path stay in the menu. */
+  #favorite,
   #details,
   #copy-path {
     display: none;

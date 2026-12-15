@@ -103,7 +103,7 @@ export async function saveAll(docs: OpenDocument[], reason: 'save' | 'close' | '
   const groups = await group(docs);
   if (reason !== 'quit' && !groups.some(group => group.place)) return null;
   const answer = await ask.save(groups, reason);
-  if (answer === 'cancel') return 'cancelled';
+  if (answer === 'cancel') return 'canceled';
   if (answer === 'discard') return 'discarded';
   let saved = true;
   for (const group of groups) {
@@ -124,7 +124,7 @@ export async function saveAll(docs: OpenDocument[], reason: 'save' | 'close' | '
     // Closing removes the file status, so a commit that couldn't be made says why here.
     if (reason === 'close' && outcome.kind === 'refused') notice(text);
   }
-  return saved ? 'saved' : 'cancelled';
+  return saved ? 'saved' : 'canceled';
 }
 
 /** Commits a file operation at once, saying so if it can't be. */

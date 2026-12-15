@@ -33,14 +33,14 @@ type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 /** A text field, file picker or drop-down with its label above it. */
 export const field = (label: string, control: Control) => el('label', {}, label, control);
 
-/** Adds a labelled text field with `props` to `body` and returns it. */
+/** Adds a labeled text field with `props` to `body` and returns it. */
 export function textField(body: HTMLElement, label: string, props: Partial<HTMLInputElement> = {}) {
   const control = el('input', props);
   body.append(field(label, control));
   return control;
 }
 
-/** Adds a labelled drop-down of `values` to `body` and returns it. */
+/** Adds a labeled drop-down of `values` to `body` and returns it. */
 export function dropDown(body: HTMLElement, label: string, values: string[]) {
   const control = select(label, values.map(value => [value, value]));
   body.append(field(label, control));
@@ -189,7 +189,7 @@ export function dialogShell(title: string, className: string, form?: HTMLFormEle
   const footer = el('footer', { className: 'dialog-actions' });
   if (form) { form.classList.add('dialog-form'); dialog.append(form); }
   (form ?? dialog).append(titleRow, body, footer);
-  // Chromium's search box clears its text on the first Escape instead of cancelling the dialog.
+  // Chromium's search box clears its text on the first Escape instead of canceling the dialog.
   dialog.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !(event.target instanceof HTMLInputElement)) return;
     if (event.target.type !== 'search') return;
@@ -246,12 +246,12 @@ export function fileDialog(title: string, build: Build, options: FileDialogOptio
   return dialog;
 }
 
-/** A `fileDialog` that resolves with the value `build` passes to `done`, or with `cancelled` when closed without one. */
+/** A `fileDialog` that resolves with the value `build` passes to `done`, or with `canceled` when closed without one. */
 export function choose<T>(title: string,
-  build: (body: HTMLElement, done: (value: T) => void, footer: HTMLElement) => void, cancelled: T,
+  build: (body: HTMLElement, done: (value: T) => void, footer: HTMLElement) => void, canceled: T,
   options: Omit<FileDialogOptions, 'onClose'> = {}) {
   return new Promise<T>(resolve => {
-    let chosen = cancelled;
+    let chosen = canceled;
     fileDialog(title, (body, close, footer) => build(body, value => { chosen = value; close(); }, footer),
       { ...options, onClose: () => resolve(chosen) });
   });
@@ -269,7 +269,7 @@ export function ask<T extends string>(title: string, text: string, options: Choi
   }, 'cancel', { closeLabel: 'Cancel' });
 }
 
-/** Marks a file row with unsaved changes: a dot drawn in CSS plus an accessible description, never colour alone. */
+/** Marks a file row with unsaved changes: a dot drawn in CSS plus an accessible description, never color alone. */
 export function markUnsaved(target: HTMLElement, unsaved: boolean) {
   target.toggleAttribute('data-unsaved', unsaved);
   if (unsaved) target.setAttribute('aria-description', 'Unsaved changes');

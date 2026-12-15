@@ -7,7 +7,7 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-#[derive(Deserialize, Clone, Copy, Debug)]
+#[derive(Deserialize, Clone, Copy, Debug, PartialEq)]
 #[serde(rename_all = "kebab-case")]
 pub enum Store {
     Documents,
@@ -45,6 +45,23 @@ pub struct Expect {
     pub field: String,
     pub value: Value,
 }
+
+/// Fields that earlier versions saved under British spellings, with the names the page reads.
+const RENAMED_FIELDS: [(Store, &str, &str); 5] = [
+    (Store::Documents, "favourite", "favorite"),
+    (Store::Preferences, "capitalise", "capitalize"),
+    (Store::Preferences, "homeFavourites", "homeFavorites"),
+    (
+        Store::Preferences,
+        "homeFavouritesView",
+        "homeFavoritesView",
+    ),
+    (
+        Store::Preferences,
+        "homeFavouritesSort",
+        "homeFavoritesSort",
+    ),
+];
 
 pub struct State {
     dir: PathBuf,
@@ -85,6 +102,51 @@ impl State {
             Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
             Err(error) => Err(unreadable(path, error)),
         }
+    }
+
+    fn write(path: &Path, value: &Value) -> io::Result<()> {
+        std::fs::create_dir_all(path.parent().unwrap())?;
+        let temporary = path.with_extension("tmp");
+        let mut file = std::fs::File::create(&temporary)?;
+        file.write_all(&serde_json::to_vec(value)?)?;
+        file.sync_all()?;
+        std::fs::rename(&temporary, path)
+    }
+
+    /// Rewrites saved rows that still use a field's earlier name. Rows that can't be read are left for the
+    /// page to report.
+    pub fn rename_fields(&self) -> io::Result<()> {
+        let _held = self.lock.lock().unwrap();
+        for store in [Store::Documents, Store::Preferences] {
+            let entries = match std::fs::read_dir(self.dir.join(store.folder())) {
+                Ok(entries) => entries,
+                Err(error) if error.kind() == io::ErrorKind::NotFound => continue,
+                Err(error) => return Err(error),
+            };
+            for entry in entries {
+                let path = entry?.path();
+                if !path
+                    .extension()
+                    .is_some_and(|extension| extension == "json")
+                {
+                    continue;
+                }
+                let Ok(Some(Value::Object(mut row))) = Self::read(&path) else {
+                    continue;
+                };
+                let mut renamed = false;
+                for (_, old, new) in RENAMED_FIELDS.iter().filter(|(of, ..)| *of == store) {
+                    if let Some(value) = row.remove(*old) {
+                        row.entry(*new).or_insert(value);
+                        renamed = true;
+                    }
+                }
+                if renamed {
+                    Self::write(&path, &Value::Object(row))?;
+                }
+            }
+        }
+        Ok(())
     }
 
     pub fn get(&self, store: Store, key: &str) -> io::Result<Option<Value>> {
@@ -128,14 +190,7 @@ impl State {
         for change in changes {
             let path = self.row(change.store, &change.key);
             match &change.value {
-                Some(value) => {
-                    std::fs::create_dir_all(path.parent().unwrap())?;
-                    let temporary = path.with_extension("tmp");
-                    let mut file = std::fs::File::create(&temporary)?;
-                    file.write_all(&serde_json::to_vec(value)?)?;
-                    file.sync_all()?;
-                    std::fs::rename(&temporary, &path)?;
-                }
+                Some(value) => Self::write(&path, value)?,
                 None => match std::fs::remove_file(&path) {
                     Err(error) if error.kind() != io::ErrorKind::NotFound => return Err(error),
                     _ => {}
@@ -251,6 +306,44 @@ mod tests {
         fs::write(directory.join("6162.json"), "{").unwrap();
         let error = state.all(Store::Sources).unwrap_err();
         assert!(error.to_string().contains("6162.json"));
+    }
+
+    #[test]
+    fn rename_fields_moves_british_names_to_american_ones() {
+        let data = folder();
+        let state = State::new(data.clone());
+        state
+            .change(
+                &[
+                    set(Store::Documents, "a", json!({"id": "a", "favourite": true})),
+                    set(Store::Documents, "b", json!({"id": "b", "favorite": false})),
+                    set(
+                        Store::Preferences,
+                        "device",
+                        json!({"capitalise": true, "homeFavourites": false,
+                            "homeFavouritesView": "list", "homeFavouritesSort": "title-asc", "theme": "dark"}),
+                    ),
+                ],
+                None,
+            )
+            .unwrap();
+        let documents = data.join("state").join("documents");
+        fs::write(documents.join("63.json"), "{").unwrap();
+        state.rename_fields().unwrap();
+        assert_eq!(
+            state.get(Store::Documents, "a").unwrap(),
+            Some(json!({"id": "a", "favorite": true}))
+        );
+        assert_eq!(
+            state.get(Store::Documents, "b").unwrap(),
+            Some(json!({"id": "b", "favorite": false}))
+        );
+        assert_eq!(
+            state.get(Store::Preferences, "device").unwrap(),
+            Some(json!({"capitalize": true, "homeFavorites": false,
+                "homeFavoritesView": "list", "homeFavoritesSort": "title-asc", "theme": "dark"}))
+        );
+        assert_eq!(fs::read(documents.join("63.json")).unwrap(), b"{");
     }
 
     #[test]

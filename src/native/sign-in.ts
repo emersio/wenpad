@@ -56,7 +56,7 @@ export function signIn({ workflow = false, reason = '' }: SignInOptions = {}) {
           const device = await github.deviceCode(workflow);
           if (closed) return void github.cancelSignIn();
           code.textContent = device.userCode;
-          status.textContent = 'Copy the code, then choose Open GitHub, paste it there and authorise WenPad. '
+          status.textContent = 'Copy the code, then choose Open GitHub, paste it there and authorize WenPad. '
             + `The code lasts ${Math.round(device.expiresIn / 60)} minutes.`;
           open.onclick = () => void window.open(device.verificationUri, '_blank', 'noopener,noreferrer');
           copy.hidden = open.hidden = false;

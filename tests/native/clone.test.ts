@@ -69,7 +69,7 @@ test("an address that isn't https:// is refused before the picker; Clone… pick
   expect(noticeText()).toContain('big.bin');
 });
 
-test('a cancelled picker clones nothing, and the next Clone… starts where the last clone went', async () => {
+test('a canceled picker clones nothing, and the next Clone… starts where the last clone went', async () => {
   const github = useGitHubStand();
   stand.offer(null, '/work', '/work');
   openClone();

@@ -64,7 +64,7 @@ it('Edit shows Markdown emphasis from the parse of the text it draws, and none i
   controller.setFileType('javascript');
   expect(host.querySelector('[class*="wenpad-editor-md-"]')).toBeNull();
 });
-it('Edit colours a code file unless syntax highlighting is off, and shows tabs when asked', () => {
+it('Edit colors a code file unless syntax highlighting is off, and shows tabs when asked', () => {
   const { controller, host } = mount('let\ta');
   const drawn = (name: string) => [...host.querySelectorAll('.' + name)].map(span => span.textContent);
   controller.setFileType('javascript');

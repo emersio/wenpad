@@ -17,7 +17,7 @@ export interface SaveTools {
   write(doc: OpenDocument): Promise<boolean>;
   report(doc: OpenDocument, text: string): void;
 }
-export type SaveResult = 'saved' | 'discarded' | 'cancelled';
+export type SaveResult = 'saved' | 'discarded' | 'canceled';
 export interface Extensions {
   /** Saves documents that need more than writing, such as committing them. Resolves null when none of them
    * does, and WenPad saves as usual. When closing, the writer can also discard. */

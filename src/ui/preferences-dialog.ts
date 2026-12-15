@@ -11,7 +11,7 @@ function option(label: string, checked: boolean, change: (checked: boolean) => v
   return box.parentElement!;
 }
 const typing = [
-  ['capitalise', 'Automatically capitalise words', false],
+  ['capitalize', 'Automatically capitalize words', false],
   ['smartQuotes', 'Use smart quotes', false],
   ['continueLists', 'Continue lists when pressing Enter', true],
   ['showLinkDetails', 'Show link details', true],
@@ -23,7 +23,7 @@ function generalPanel(preferences: DevicePreferences, controller: WenPadControll
     void preferences.save({ spellcheck: { ...preferences.value.spellcheck, [category]: checked } }));
   spellcheck.querySelector('input')!.title = category === 'markdown'
     ? 'Spellcheck for Markdown and plain text files' : 'Spellcheck for other files';
-  const hint = 'Capitalisation and smart quotes apply as you type Markdown text. '
+  const hint = 'Capitalization and smart quotes apply as you type Markdown text. '
     + `Pasted text and code stay unchanged. Spellcheck uses your system’s dictionary.`;
   return el('section', {}, spellcheck,
     ...typing.map(([key, label, fallback]) => option(label, preferences.value[key] ?? fallback,

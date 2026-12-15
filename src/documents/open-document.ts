@@ -11,7 +11,7 @@ export interface OpenDocument {
   autosave: DraftAutosave;
   readonly title: string;
   readonly fileType: FileType;
-  readonly favourite: boolean;
+  readonly favorite: boolean;
   readonly localBaseline: SavedBaseline | null;
   mode: Mode;
   fileStatus: string;

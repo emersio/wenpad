@@ -11,7 +11,7 @@ const topics: Record<string, Point[]> = {
   ],
   'Preview and Diff': [
     ['Both are read-only', 'Preview and Diff never change the file; Edit does.'],
-    ['Preview', 'Shows Markdown and HTML as a page, with maths, Mermaid diagrams, emoji shortcodes and front matter, '
+    ['Preview', 'Shows Markdown and HTML as a page, with math, Mermaid diagrams, emoji shortcodes and front matter, '
       + "as common Markdown renderers do. Syntax it doesn't support stays as text. Code and HTML never run."],
     ['Diff', 'Shows what changed since the file was opened or last saved.'],
     ['Compare files', 'Tools › Compare files… shows another file in Diff instead, until you clear it.'],
@@ -61,7 +61,7 @@ const cheatSheet: [string, string][] = [
   ['Code block', '```js\nconsole.log(1);\n```'],
   ['Table', '| A | B |\n| --- | --- |\n| 1 | 2 |'],
   ['Footnote', 'Text[^1]\n\n[^1]: The note'],
-  ['Maths', 'Inline $E = mc^2$, or on its own lines:\n$$\n\\sum_{i=1}^{n} i\n$$'],
+  ['Math', 'Inline $E = mc^2$, or on its own lines:\n$$\n\\sum_{i=1}^{n} i\n$$'],
   ['Diagram', '```mermaid\ngraph LR\n  A --> B\n```'],
   ['Emoji', ':smile: :+1: :tada:'],
   ['Front matter (top of the file)', '---\ntitle: My page\n---'],
@@ -217,7 +217,7 @@ const releases: [name: string, date: string, changes: string[]][] = [
     "Starting a repository no longer erases an existing .gitignore that isn't saved as UTF-8.",
     "Deleting a folder now says when a git repository's history would go with it.",
     'Selected text, the current view and diagrams are easier to see in the dark theme.',
-    'Starting a second clone just after cancelling one no longer brings the first one back.',
+    'Starting a second clone just after canceling one no longer brings the first one back.',
     'Pressing Enter twice when renaming a file no longer says the new name already exists.',
   ]],
   ['WenPad 1.0.0', '8 December 2026', [

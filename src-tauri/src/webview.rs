@@ -1,10 +1,10 @@
 //! Webview settings a host app is meant to make, so the window behaves like a browser tab.
 
 /// Windows: the frame is light or dark with WenPad, and on Windows 11 the title bar and border take
-/// its background and text colours (`#rrggbb`) instead of the system accent, as browsers' own frames
-/// do. Windows 10 ignores the colours.
+/// its background and text colors (`#rrggbb`) instead of the system accent, as browsers' own frames
+/// do. Windows 10 ignores the colors.
 #[cfg(windows)]
-pub fn colour_frame(window: &tauri::WebviewWindow, dark: bool, background: &str, text: &str) {
+pub fn color_frame(window: &tauri::WebviewWindow, dark: bool, background: &str, text: &str) {
     use windows::Win32::Graphics::Dwm::{
         DwmSetWindowAttribute, DWMWA_BORDER_COLOR, DWMWA_CAPTION_COLOR, DWMWA_TEXT_COLOR,
         DWMWA_USE_IMMERSIVE_DARK_MODE,
@@ -32,7 +32,7 @@ pub fn colour_frame(window: &tauri::WebviewWindow, dark: bool, background: &str,
 
 /// Linux: the header bar follows the system's GTK theme.
 #[cfg(target_os = "linux")]
-pub fn colour_frame(_window: &tauri::WebviewWindow, _dark: bool, _background: &str, _text: &str) {}
+pub fn color_frame(_window: &tauri::WebviewWindow, _dark: bool, _background: &str, _text: &str) {}
 
 /// Linux: WebKitGTK starts with spellcheck off. On, in the user's languages, it serves the Spellcheck
 /// preference as a browser's spellchecker does.

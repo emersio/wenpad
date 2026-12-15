@@ -1,4 +1,4 @@
-/** Bounded exact line LCS. Excessive inputs use a complete, labelled coarse replacement. */
+/** Bounded exact line LCS. Excessive inputs use a complete, labeled coarse replacement. */
 export interface DiffLine {
   kind: 'same' | 'remove' | 'add';
   text: string;
