@@ -74,6 +74,9 @@ version lives in `package.json`, and each release needs a matching `<release>` e
 | `src-tauri/` | The [Tauri](https://tauri.app) app, in Rust: files on disk, git, GitHub and the saved state |
 | `website/` | The site at [wenpad.com](https://wenpad.com/) |
 
+[ARCHITECTURE.md](ARCHITECTURE.md) maps every module, follows a user action through the code, and names the rules
+the code keeps.
+
 ## License
 
 WenPad's own code is released under the MIT License; see [LICENSE](LICENSE).
