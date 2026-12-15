@@ -35,7 +35,7 @@ percent-encoding = "2"
 
 [target.'cfg(windows)'.dependencies]
 # For the window frame in webview.rs: the version Tauri itself uses, so it builds once.
-windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Dwm"] }
+windows = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Dwm"] }
 keyring-core = "1.1"
 
 [target.'cfg(not(target_os = "linux"))'.dependencies]
