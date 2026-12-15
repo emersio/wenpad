@@ -23,7 +23,7 @@ Your documents stay ordinary files that open in any other app.
 
 ## Development
 
-Requires Node.js and npm.
+Requires Node.js 22.22.2+ or 24.15+ and npm.
 
     npm ci
     npm run dev
@@ -36,8 +36,10 @@ Requires Node.js and npm.
     node tools/check-contract.mjs
     node tools/check-permissions.mjs
     node tools/check-notices.mjs
+    cargo fmt --check --manifest-path src-tauri/Cargo.toml
+    cargo test --manifest-path src-tauri/Cargo.toml
 
-`npm test` runs the Vitest suite.
+`npm test` runs the Vitest suite. The cargo checks need the desktop app's prerequisites below.
 
 ### Website
 
