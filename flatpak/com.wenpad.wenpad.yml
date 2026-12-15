@@ -36,7 +36,7 @@ modules:
       - npm ci --ignore-scripts
       - npm run build
       - cargo --offline fetch --manifest-path src-tauri/Cargo.toml --verbose
-      - cargo --offline build --release --locked --manifest-path src-tauri/Cargo.toml
+      - cargo --offline build --release --locked --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
       - install -Dm755 src-tauri/target/release/wenpad /app/bin/wenpad
       - install -Dm644 flatpak/com.wenpad.wenpad.desktop /app/share/applications/com.wenpad.wenpad.desktop
       - install -Dm644 flatpak/com.wenpad.wenpad.metainfo.xml /app/share/metainfo/com.wenpad.wenpad.metainfo.xml

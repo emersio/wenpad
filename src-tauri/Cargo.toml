@@ -52,10 +52,6 @@ gtk = "0.19"
 # encryption, as it is linked already.
 oo7 = { version = "0.7", default-features = false, features = ["tokio", "openssl_crypto"] }
 
-[features]
-default = ["custom-protocol"]
-custom-protocol = ["tauri/custom-protocol"]
-
 [profile.release]
 codegen-units = 1
 lto = true
