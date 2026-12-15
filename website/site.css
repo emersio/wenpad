@@ -1,12 +1,11 @@
 @import url("base.css");
-/* The website: the landing page (the doorway, the slide-in bar, feature sections with screenshots of the app, the
-   questions and the closing band) and the install page. */
+/* The website's landing page: the doorway, the slide-in bar, feature sections with screenshots of the app, the
+   questions and the closing install band. */
 .site {
   overflow-x: clip;
 }
 
-/* The bar. On the landing it is hidden (and out of the tab order) while any of the doorway shows, then slides in; the
-   install page shows it from the start. */
+/* The bar. It is hidden (and out of the tab order) while any of the doorway shows, then slides in. */
 .site-bar {
   display: flex;
   align-items: center;
@@ -143,51 +142,6 @@
 }
 .doorway-links > :hover {
   color: var(--ink);
-}
-
-/* The enlarged logo and the ring link inside it (closing band). */
-.door {
-  position: absolute;
-  width: calc(900 * var(--u));
-  height: calc(900 * var(--u));
-}
-.door-logo {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(244 * var(--u));
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--accent);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  font: 700 calc(28 * var(--u))/1.15 var(--font-primary);
-  box-shadow: 0 calc(10 * var(--u)) calc(40 * var(--u)) #00000026;
-  transition: scale .35s cubic-bezier(.2, .8, .2, 1);
-}
-.ring .app-icon {
-  --icon: calc(32 * var(--u));
-  margin-top: calc(6 * var(--u));
-  transition: translate .35s;
-}
-.ring:hover {
-  scale: 1.07;
-}
-.ring:hover .app-icon {
-  translate: calc(6 * var(--u)) 0;
-}
-.ring:focus-visible {
-  outline-offset: 6px;
 }
 
 /* Feature sections: text and demo side by side, alternating sides and bands. */
@@ -334,34 +288,18 @@
   font: 18px/1.5 var(--font-secondary);
 }
 
-/* Closing band: the logo returns at the left, its ring holding Install WenPad again.
-   Narrower than about 1080px, the band scales with the window, so the logo keeps clear of the words. */
-.farewell {
-  --u: min(0.845px, calc(100vw / 1280));
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  min-height: calc(663 * var(--u));
-  overflow: hidden;
+/* Closing band: the heading, then the install cards. */
+.install-band {
+  padding: 72px var(--gutter);
   background: var(--warm);
 }
-.farewell .door {
-  left: calc(max(0px, var(--gutter) - 80px) - 308 * var(--u));
-  top: 50%;
-  translate: 0 -50%;
-}
-.farewell-text {
-  grid-column: 2;
-  padding: 64px var(--gutter) 64px 0;
-}
-.farewell h2 {
+.install-band h2 {
   margin: 0;
   font-size: clamp(36px, 4.4vw, 56px);
   letter-spacing: -0.035em;
   line-height: 1.05;
 }
-.farewell p {
+.install-band-text > p {
   margin: 18px 0 0;
   color: var(--muted);
   font: 19px var(--font-secondary);
@@ -442,45 +380,12 @@
     display: none;
   }
 }
-/* The install page: a tint band with the heading, then the two cards. */
-.install-page main {
-  padding-top: 64px;
-}
-.install-head {
-  position: relative;
-  overflow: hidden;
-  padding: 72px var(--gutter) 64px;
-  background: var(--warm);
-}
-.install-head-copy {
-  position: relative;
-  max-width: 600px;
-}
-/* As on Home: a faint editor window describing WenPad in YAML, clear of the words, cut off at the content column's
-   right edge and the band's bottom. */
-.install-art {
-  position: absolute;
-  inset: 0 var(--gutter);
-  overflow: hidden;
-  pointer-events: none;
-  --snippet-after: 600px;
-}
-.install-head h1 {
-  margin: 0;
-  font-size: clamp(40px, 5.4vw, 72px);
-  letter-spacing: -0.035em;
-  line-height: 1.02;
-}
-.install-head p {
-  max-width: 40em;
-  margin: 18px 0 0;
-  font: 20px/1.5 var(--font-secondary);
-}
+/* The install cards, under the closing band's heading. */
 .install-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  padding: 56px var(--gutter);
+  margin-top: 32px;
 }
 .install-card {
   display: flex;
@@ -492,7 +397,7 @@
   border-radius: var(--radius-panel);
   background: var(--surface);
 }
-.install-card h2 {
+.install-card h3 {
   margin: 0;
   font-size: 28px;
   letter-spacing: -0.02em;
@@ -559,8 +464,8 @@
   color: var(--muted);
   font-size: 13px;
 }
-/* Narrower, the Store button's label would wrap in a third of the width and stand taller than the others; stacked,
-   every card keeps its button at its foot. */
+/* Narrower, the Store button's label would wrap and stand taller than the others; stacked, every card keeps its
+   button at its foot. */
 @media (max-width: 960px) {
   .install-cards {
     grid-template-columns: minmax(0, 1fr);
@@ -611,20 +516,8 @@
   .landing-faq dd {
     font-size: 17px;
   }
-  .farewell {
-    --u: 0.5px;
-    display: block;
-    min-height: 0;
-    padding: 72px var(--gutter) 330px;
-  }
-  .farewell-text {
-    padding: 0;
-  }
-  .farewell .door {
-    left: -40px;
-    top: auto;
-    bottom: -150px;
-    translate: none;
+  .install-band {
+    padding: 48px var(--gutter);
   }
   .site-footer {
     flex-direction: column;
@@ -636,22 +529,6 @@
   .site-legal {
     justify-content: flex-start;
   }
-  .install-page main {
-    padding-top: 56px;
-  }
-  .install-head {
-    padding: 48px var(--gutter) 40px;
-  }
-  /* The editor window needs more room than a phone has beside the words. */
-  .install-art {
-    display: none;
-  }
-  .install-head p {
-    font-size: 18px;
-  }
-  .install-cards {
-    padding: 40px var(--gutter);
-  }
 }
 /* The logo and Install need about 400px with the wordmark. */
 @media (max-width: 480px) {
@@ -661,15 +538,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .site-bar,
-  .site-bar.shown,
-  .ring,
-  .ring .app-icon {
+  .site-bar.shown {
     transition: none;
-  }
-  .ring:hover {
-    scale: none;
-  }
-  .ring:hover .app-icon {
-    translate: none;
   }
 }
