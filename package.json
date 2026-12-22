@@ -20,7 +20,7 @@
     "entities": "9.0.0",
     "fflate": "0.8.4",
     "gemoji": "8.1.0",
-    "js-yaml": "5.5.1",
+    "js-yaml": "5.6.0",
     "katex": "0.19.1",
     "mdurl": "2.1.0",
     "mermaid": "12.4.1",
@@ -28,16 +28,16 @@
     "prosemirror-keymap": "1.2.3",
     "prosemirror-model": "1.25.13",
     "prosemirror-state": "1.4.4",
-    "prosemirror-transform": "1.12.8",
-    "prosemirror-view": "1.44.2"
+    "prosemirror-transform": "1.13.0",
+    "prosemirror-view": "1.44.4"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "2.13.0",
-    "@types/node": "26.6.11",
-    "jsdom": "31.0.1",
+    "@tauri-apps/cli": "2.13.1",
+    "@types/node": "26.6.12",
+    "jsdom": "31.3.0",
     "type-fest": "6.0.3",
     "typescript": "7.0.2",
-    "vite": "8.4.1",
+    "vite": "8.4.3",
     "vitest": "5.1.2"
   }
 }
