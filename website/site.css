@@ -383,7 +383,7 @@
 /* The install cards, under the closing band's heading. */
 .install-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: 32px;
 }
@@ -406,7 +406,7 @@
   margin: 0;
   font: 16px/1.5 var(--font-secondary);
 }
-/* The actions sit at each card's foot, so the two line up. */
+/* The actions sit at each card's foot, so they line up. */
 .install-card .install-actions {
   display: flex;
   flex-wrap: wrap;
@@ -428,7 +428,7 @@
 .install-terminal small {
   font-size: 12px;
 }
-/* One shaded box: the command on one line, scrolling sideways when it doesn't fit, and Copy beside it. */
+/* One shaded box: the command, wrapping when it doesn't fit, and Copy beside it. */
 .install-command {
   display: flex;
   align-items: center;
@@ -441,8 +441,7 @@
   min-width: 0;
   padding: 8px 10px;
   font: 13px/1.5 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  white-space: pre;
-  overflow-x: auto;
+  overflow-wrap: anywhere;
   user-select: all;
 }
 .install-command button,
@@ -466,7 +465,7 @@
 }
 /* Narrower, the Store button's label would wrap and stand taller than the others; stacked, every card keeps its
    button at its foot. */
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .install-cards {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1,5 +1,5 @@
 // The website's landing page: the slide-in bar, the screenshots of the app, and the install cards: the visitor's
-// platform picks the leading card, and Copy command copies the Flatpak command.
+// platform picks the leading card, and Copy command copies a card's command.
 import shots from './landing-shots.js';
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,8 +42,9 @@ for (const link of document.querySelectorAll('a.brand'))
 
 function lead({ userAgent, platform }) {
   if (platform ? platform === 'Windows' : /Windows/.test(userAgent)) return 'windows';
+  if (platform ? platform === 'macOS' : /Macintosh/.test(userAgent)) return 'macos';
   // Android and ChromeOS also report Linux, and the Flatpak is built for x86_64 only.
-  if ((platform && platform !== 'Linux') || /Android|CrOS|Macintosh|iPhone|iPad|iPod|aarch64|arm/i.test(userAgent))
+  if ((platform && platform !== 'Linux') || /Android|CrOS|iPhone|iPad|iPod|aarch64|arm/i.test(userAgent))
     return undefined;
   return /Linux/.test(userAgent) ? 'linux' : undefined;
 }
@@ -52,7 +53,7 @@ const visitor = { userAgent: navigator.userAgent, platform: navigator.userAgentD
 const cards = document.querySelector('.install-cards');
 
 // The leading card comes first and holds the section's one primary button. With no platform to go on, the page's
-// own order stands: Windows, then Linux.
+// own order stands: Windows, Linux, then macOS.
 const leading = lead(visitor);
 if (leading) {
   const card = cards.querySelector(`[data-card="${leading}"]`);
@@ -61,10 +62,11 @@ if (leading) {
   card.querySelector('[data-main]').classList.add('primary');
 }
 
-const status = document.querySelector('.install-status');
-document.querySelector('.install-copy').addEventListener('click', () => {
-  const command = document.querySelector('.install-command code').textContent;
-  navigator.clipboard.writeText(command).then(
-    () => { status.textContent = 'Command copied.'; },
-    () => { status.textContent = 'Clipboard access was declined. Select the command and copy it using your device shortcut.'; });
-});
+for (const terminal of document.querySelectorAll('.install-terminal')) {
+  const status = terminal.querySelector('.install-status');
+  terminal.querySelector('.install-copy').addEventListener('click', () => {
+    navigator.clipboard.writeText(terminal.querySelector('.install-command code').textContent).then(
+      () => { status.textContent = 'Command copied.'; },
+      () => { status.textContent = 'Clipboard access was declined. Select the command and copy it using your device shortcut.'; });
+  });
+}

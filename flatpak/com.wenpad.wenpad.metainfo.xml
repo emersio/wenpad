@@ -70,6 +70,13 @@
   </supports>
 
   <releases>
+    <release version="1.2.0" date="2026-12-23">
+      <description>
+        <p>WenPad now runs on Macs with Apple Silicon, on macOS 14 or later, installed with Homebrew. This is its first Mac version, so please report anything that looks or works wrong.</p>
+        <p>Menus and messages use American spelling throughout, such as Favorites and Center.</p>
+        <p>Updated libraries, among them the editor and the YAML reader.</p>
+      </description>
+    </release>
     <release version="1.1.2" date="2026-12-14">
       <description>
         <p>The links to WenPad's source code and issue tracker point to its new home, emersio/wenpad.</p>

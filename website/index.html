@@ -138,7 +138,7 @@
         <section class="install-band" id="install" aria-labelledby="install-title">
           <div class="install-band-text">
             <h2 id="install-title">Install WenPad</h2>
-            <p>The Microsoft Store and Flatpak install it and keep it up to date.</p>
+            <p>The Microsoft Store, Flatpak and Homebrew install it and keep it up to date.</p>
             <div class="install-cards">
               <section class="install-card" data-card="windows" aria-labelledby="windows-title">
                 <h3 id="windows-title">Windows</h3>
@@ -157,6 +157,19 @@
                   <p class="install-status" role="status" aria-live="polite"></p>
                 </div>
                 <p class="install-actions"><a class="action" data-main href="https://emersio.github.io/packages/flatpak/wenpad.flatpakref" target="_blank" rel="noopener noreferrer">Download Flatpak</a></p>
+              </section>
+              <section class="install-card" data-card="macos" aria-labelledby="macos-title">
+                <h3 id="macos-title">macOS</h3>
+                <p>macOS 14 or later on Apple Silicon, with Homebrew.</p>
+                <div class="install-terminal">
+                  <small>In a terminal:</small>
+                  <div class="install-command">
+                    <code tabindex="0">brew install --cask emersio/tap/wenpad</code>
+                    <button type="button" class="install-copy" aria-label="Copy command" title="Copy command"><svg class="app-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg></button>
+                  </div>
+                  <p class="install-status" role="status" aria-live="polite"></p>
+                </div>
+                <p class="install-actions"><a class="action" data-main href="https://brew.sh" target="_blank" rel="noopener noreferrer">Get Homebrew</a></p>
               </section>
             </div>
           </div>
