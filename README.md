@@ -8,6 +8,11 @@ you already know, and save straight back to the file it came from. It has git bu
 
       flatpak install --user https://emersio.github.io/packages/flatpak/wenpad.flatpakref
 
+- On a Mac with Apple Silicon and macOS 14 or later, install it with [Homebrew](https://brew.sh). The app isn't
+  notarized by Apple, so the cask clears the flag that would make macOS block it:
+
+      brew install --cask emersio/tap/wenpad
+
 WenPad has no accounts of its own; it can sign in to GitHub to sync repositories.
 
 ## What it does

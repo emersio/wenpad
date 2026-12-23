@@ -199,6 +199,16 @@ export function gettingStarted() {
 }
 /** Every release, newest first: its name, its date and its changes. */
 const releases: [name: string, date: string, changes: string[]][] = [
+  ['WenPad 1.2.0', '23 December 2026', [
+    'WenPad now runs on Macs with Apple Silicon, on macOS 14 or later, installed with Homebrew. '
+      + 'This is its first Mac version, so please report anything that looks or works wrong.',
+    'Menus and messages use American spelling throughout, such as Favorites and Center.',
+    'Updated libraries, among them the editor and the YAML reader.',
+  ]],
+  ['WenPad 1.1.2', '14 December 2026', [
+    "The links to WenPad's source code and issue tracker point to its new home, emersio/wenpad.",
+    'Updated libraries, among them the bundled fonts and the zip library behind drafts backups.',
+  ]],
   ['WenPad 1.1.1', '13 December 2026', [
     "On Windows, your GitHub sign-in stays on this computer and no longer roams with your Windows profile.",
   ]],
