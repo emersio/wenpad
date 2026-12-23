@@ -40,12 +40,12 @@ flowchart LR
 
 | File | What it owns |
 |---|---|
-| `main.rs` | Builds the app: plugins (single instance, dialog, file, persisted scope, opener), the command list, and the window. Every file and git command that takes a path resolves it against the file plugin's scope (`reach`, `reach_new`, `reach_written`); a dialog pick or a file handed to WenPad by the system widens that scope, and the persisted-scope plugin keeps it across restarts. The window gets the saved theme before it paints, has no browser accelerator keys, loads only WenPad's own pages, and opens other links in the system's browser. |
+| `main.rs` | Builds the app: plugins (single instance, dialog, file, persisted scope, opener), the command list, the window, and on macOS the menu, whose Quit closes the window so the page asks about unsaved changes. Every file and git command that takes a path resolves it against the file plugin's scope (`reach`, `reach_new`, `reach_written`); a dialog pick or a file handed to WenPad by the system widens that scope, and the persisted-scope plugin keeps it across restarts. The window gets the saved theme before it paints, has no browser accelerator keys, loads only WenPad's own pages, and opens other links in the system's browser. |
 | `state.rs` | The page's saved state: five stores (`documents`, `preferences`, `sources`, `versions`, `version-bodies`), one JSON file per row under the app data folder's `state/`, named by the key in hex. `change` applies a set of row writes and deletions, unless an expectation on one row's field fails first. `rename_fields` runs at startup and rewrites saved rows whose fields still use British spellings (`favourite`, `capitalise`, `homeFavourites*`) to the names the page reads. `theme_script` hands the page its saved theme. |
 | `files.rs` | A file's version (git's blob id of its bytes), `write_if`, which writes only when the file still has the expected version, folder listing (without `.git`), and preparing a Save As target. |
 | `failure.rs` | Why a network command ended: `signIn`, `refused`, `offline` or a message. None carries the token. |
-| `github.rs` | GitHub: the device-flow sign-in, the account, its repositories, and creating a repository. It keeps the token in memory and in the system's credential store: Credential Manager on Windows; on Linux, a keyring file encrypted with the key the Secret portal gives, without which the sign-in lasts until WenPad quits. |
-| `webview.rs` | Window settings: on Windows, the frame's dark mode and colors; on Linux, spellcheck in the user's languages. |
+| `github.rs` | GitHub: the device-flow sign-in, the account, its repositories, and creating a repository. It keeps the token in memory and in the system's credential store: Credential Manager on Windows; the login Keychain on macOS; on Linux, a keyring file encrypted with the key the Secret portal gives, without which the sign-in lasts until WenPad quits. |
+| `webview.rs` | Window settings: on Windows, the frame's dark mode and colors; on Linux, spellcheck in the user's languages. On macOS the title bar follows the system's appearance. |
 | `git.rs` | The git module's root and its public names. |
 | `git/repository.rs` | Finding repositories at a folder and directly inside it, opening one only when its working folder and git data lie where WenPad may reach, starting one (on `init.defaultBranch`, otherwise `main`, with `.gitignore` lines for what the writer leaves out), and detecting hooks and filters libgit2 doesn't run. |
 | `git/commit.rs` | Committing exactly the paths WenPad saved. |
@@ -80,9 +80,10 @@ flowchart LR
 |---|---|
 | `tools/check-contract.mjs` | Checks that invoked commands, the `generate_handler!` list and the `#[tauri::command]` functions match, that each call passes the arguments its command takes, and that emitted and listened events match. |
 | `tools/check-permissions.mjs` | After a build, checks that every Tauri API the page calls is allowed by `src-tauri/capabilities`. |
-| `tools/notices.mjs`, `tools/check-notices.mjs`, `tools/notices-preface.txt`, `src-tauri/about.toml` | `THIRD_PARTY_NOTICES.txt`: the script generates it, with cargo-about for the Rust libraries; the check fails when `package-lock.json` or `Cargo.lock` holds a library it neither credits nor lists as not built. |
+| `tools/notices.mjs`, `tools/check-notices.mjs`, `tools/notices-preface.txt`, `tools/notices-extra.mjs`, `src-tauri/about.toml` | `THIRD_PARTY_NOTICES.txt`: the script generates it, with cargo-about for the Rust libraries and `notices-extra.mjs` for the OpenSSL built into the macOS app; the check fails when `package-lock.json` or `Cargo.lock` holds a library it neither credits nor lists as not built. |
 | `.github/workflows/ci.yml` | On every pull request: the page build, `cargo fmt --check`, `cargo test` and the three checks on Linux; `cargo test` on Windows; type checks and `npm test`. |
-| `.github/workflows/release.yml` | Tagged releases: checks the tag against `package.json`, builds the Windows exe and the MSIX (attached to the run), attaches to the GitHub Release the Flatpak bundle that a successful `flatpak.yml` pull-request run built from the same tree, and starts `publish.yml` in the packages repository. |
+| `.github/workflows/macos.yml` | On release pull requests, which add a `<release>` entry to the Flatpak metainfo, and when started by hand: `cargo test` on macOS, and a build of the app that checks its architecture, minimum macOS version and icon. |
+| `.github/workflows/release.yml` | Tagged releases: checks the tag against `package.json`, builds the Windows exe and the MSIX (attached to the run) and the Apple Silicon app on macOS (signed ad hoc on Linux with rcodesign, then checked, installed through its Homebrew cask and opened on macOS), attaches to the GitHub Release the Flatpak bundle that a successful `flatpak.yml` pull-request run built from the same tree, and starts `publish.yml` in the packages repository. A job of its own adds the macOS zip once the checks on macOS pass, then starts `bump.yml` in `emersio/homebrew-tap`, which points the Homebrew cask at it. |
 | `.github/workflows/flatpak.yml` | Builds and lints the Flatpak bundle on pull requests that touch the packaging or the dependencies. |
 | `tools/package-msix.ps1`, `Package.appxmanifest`, `Assets/` | Microsoft Store packaging: an unsigned MSIX from the release build. |
 | `flatpak/`, `tools/flatpak-cargo-sources.sh`, `tools/flatpak-node-sources.sh` | The Flatpak `com.wenpad.wenpad` on the GNOME runtime: manifest, desktop file, metainfo and lint exceptions, and the scripts that list every crate and npm package as a source for the offline build. Its only filesystem permission is `~/.gitconfig`, read-only; files come through the portals. |
@@ -119,7 +120,7 @@ reports one.
 
 | Event | Emitted by | Payload |
 |---|---|---|
-| `open-files` | The single-instance plugin's callback in `main.rs`, when a second launch hands files over | None. The page then takes the waiting paths with `opened_files`. |
+| `open-files` | `main.rs`, when a second launch hands files over (the single-instance plugin's callback) or, on macOS, when Finder opens files with WenPad (`RunEvent::Opened`) | None. The page then takes the waiting paths with `opened_files`. |
 
 Clone progress does not use an event: `git_clone` sends each step over a Tauri `Channel`, once per percent per phase.
 

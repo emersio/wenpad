@@ -34,6 +34,10 @@ pub fn color_frame(window: &tauri::WebviewWindow, dark: bool, background: &str, 
 #[cfg(target_os = "linux")]
 pub fn color_frame(_window: &tauri::WebviewWindow, _dark: bool, _background: &str, _text: &str) {}
 
+/// macOS: the title bar follows the system's appearance.
+#[cfg(target_os = "macos")]
+pub fn color_frame(_window: &tauri::WebviewWindow, _dark: bool, _background: &str, _text: &str) {}
+
 /// Linux: WebKitGTK starts with spellcheck off. On, in the user's languages, it serves the Spellcheck
 /// preference as a browser's spellchecker does.
 #[cfg(target_os = "linux")]
