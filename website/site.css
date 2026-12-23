@@ -428,7 +428,7 @@
 .install-terminal small {
   font-size: 12px;
 }
-/* One shaded box: the command, wrapping when it doesn't fit, and Copy beside it. */
+/* One shaded box: the command on one line, fading out and scrolling sideways when it doesn't fit, and Copy beside it. */
 .install-command {
   display: flex;
   align-items: center;
@@ -441,8 +441,15 @@
   min-width: 0;
   padding: 8px 10px;
   font: 13px/1.5 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
   user-select: all;
+}
+.install-command code::after {
+  content: "";
+  padding-right: 24px;
 }
 .install-command button,
 .install-command button:hover {
