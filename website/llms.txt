@@ -1,0 +1,22 @@
+# WenPad
+
+> A free, open-source writing app for Markdown, notes, code and config files on Windows, macOS and Linux, with git built in.
+
+WenPad opens a file or a whole folder and saves straight back to the file it came from. In a folder that is a git repository, each save is also a commit. Preview shows the finished Markdown page, with tables, math, diagrams and emoji, and never changes the source. WenPad has no accounts of its own; signing in to GitHub to clone, sync and publish repositories is optional, and everything else works offline.
+
+License: MIT.
+
+## Install
+
+- [Microsoft Store](https://apps.microsoft.com/detail/9N5TJDKJHTXD): Windows 10 or 11, 64-bit
+- [Flatpak](https://emersio.github.io/packages/flatpak/wenpad.flatpakref): Linux, x86_64. `flatpak install --user https://emersio.github.io/packages/flatpak/wenpad.flatpakref`
+- [Homebrew](https://github.com/emersio/homebrew-tap): Macs with Apple Silicon, on macOS 14 or later. `brew install --cask emersio/tap/wenpad`
+
+## Links
+
+- [Website](https://wenpad.com/)
+- [Source code](https://github.com/emersio/wenpad)
+- [README](https://github.com/emersio/wenpad/blob/main/README.md)
+- [Report a problem](https://github.com/emersio/wenpad/issues)
+- [Privacy Policy](https://wenpad.com/privacy.html)
+- [Terms of Service](https://wenpad.com/terms.html)
