@@ -47,15 +47,44 @@ impl Cloning {
     }
 }
 
-/// Files the system asked WenPad to open ("Open with"): the arguments after the program's own path.
-/// The page may read and write each one, as it may a file picked in a dialog, and takes them once it's
-/// ready, so files handed over while WenPad starts aren't lost.
-fn hand_over(app: &tauri::AppHandle, args: impl IntoIterator<Item = String>) {
-    let files: Vec<String> = args.into_iter().skip(1).collect();
+/// Files the system asked WenPad to open ("Open with"). The page may read and write each one, as it may a file
+/// picked in a dialog, and takes them once it's ready, so files handed over while WenPad starts aren't lost.
+fn hand_over(app: &tauri::AppHandle, files: impl IntoIterator<Item = String>) {
+    let files: Vec<String> = files.into_iter().collect();
     for file in &files {
         let _ = app.fs_scope().allow_file(file);
     }
     app.state::<Opened>().0.lock().unwrap().extend(files);
+}
+
+/// Files handed over while WenPad runs: its window comes forward and takes them.
+fn hand_over_running(app: &tauri::AppHandle, files: impl IntoIterator<Item = String>) {
+    hand_over(app, files);
+    if let Some(window) = app.get_webview_window("main") {
+        let _ = window.unminimize();
+        let _ = window.set_focus();
+        // Tells a ready page that more files are waiting.
+        let _ = window.emit("open-files", ());
+    }
+}
+
+/// macOS: Tauri's own menu, with a Quit that closes the window, so the page asks about unsaved changes. The
+/// system's Quit item would end WenPad without asking.
+#[cfg(target_os = "macos")]
+fn menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
+    use tauri::menu::{Menu, MenuItem, MenuItemKind};
+    let menu = Menu::default(app)?;
+    if let Some(MenuItemKind::Submenu(own)) = menu.items()?.first() {
+        own.remove_at(own.items()?.len() - 1)?;
+        own.append(&MenuItem::with_id(
+            app,
+            "quit",
+            "Quit WenPad",
+            true,
+            Some("Cmd+Q"),
+        )?)?;
+    }
+    Ok(menu)
 }
 
 /// Takes the files handed to WenPad since the page last asked.
@@ -584,18 +613,18 @@ fn main() {
         // A second launch, such as "Open with" while WenPad runs, hands its files to this window. Opening
         // several files in Explorer starts one launch per file at once.
         .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
-            hand_over(app, args);
-            if let Some(window) = app.get_webview_window("main") {
-                let _ = window.unminimize();
-                let _ = window.set_focus();
-                // Tells a ready page that more files are waiting.
-                let _ = window.emit("open-files", ());
-            }
+            hand_over_running(app, args.into_iter().skip(1));
         }))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init());
     // Keeps access to picked files and folders after a restart; after the file plugin.
     let builder = builder.plugin(tauri_plugin_persisted_scope::init());
+    #[cfg(target_os = "macos")]
+    let builder = builder.menu(menu).on_menu_event(|app, event| {
+        if let (true, Some(window)) = (event.id() == "quit", app.get_webview_window("main")) {
+            let _ = window.close();
+        }
+    });
     builder
         // Links are opened by the window's own handlers below.
         .plugin(
@@ -642,8 +671,8 @@ fn main() {
             github_publish
         ])
         .setup(|app| {
-            // The files WenPad was started with.
-            hand_over(app.handle(), std::env::args());
+            // The files WenPad was started with, after the program's own path. macOS sends them as an event below.
+            hand_over(app.handle(), std::env::args().skip(1));
             let data = data_dir(app)?;
             let state = State::new(data.clone());
             state.rename_fields()?;
@@ -681,8 +710,16 @@ fn main() {
             webview::configure(&_window);
             Ok(())
         })
-        .run(tauri::generate_context!())
-        .expect("error while running WenPad");
+        .build(tauri::generate_context!())
+        .expect("error while running WenPad")
+        .run(|_app, _event| {
+            // Files opened from Finder, both at launch and while WenPad runs.
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Opened { urls } = _event {
+                let files = urls.iter().filter_map(|url| url.to_file_path().ok());
+                hand_over_running(_app, files.map(shown));
+            }
+        });
 }
 
 #[cfg(test)]

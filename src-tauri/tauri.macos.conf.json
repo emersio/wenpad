@@ -1,0 +1,16 @@
+{
+  "bundle": {
+    "fileAssociations": [
+      { "ext": ["md", "markdown"], "name": "Markdown document", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["txt"], "name": "Text document", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["js"], "name": "JavaScript source", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["ts"], "name": "TypeScript source", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["json"], "name": "JSON document", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["html"], "name": "HTML document", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["css"], "name": "CSS stylesheet", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["yaml", "yml"], "name": "YAML document", "role": "Editor", "rank": "Alternate" },
+      { "ext": ["cff"], "name": "Citation file", "role": "Editor", "rank": "Alternate" }
+    ],
+    "macOS": { "minimumSystemVersion": "14.0" }
+  }
+}

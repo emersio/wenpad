@@ -33,6 +33,7 @@ You need Node.js 22.22.2+ or 24.15+, stable Rust, and:
 
 - **Windows:** the Visual Studio Build Tools with the "Desktop development with C++" workload.
 - **Linux:** `sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev librsvg2-dev libssl-dev xdg-utils`
+- **macOS:** the Xcode Command Line Tools. The app needs macOS 14 on Apple Silicon.
 
 ```
 npm ci
@@ -62,9 +63,13 @@ hand-written attributions are kept in `tools/notices-preface.txt`.
 - **Windows:** `npm run tauri build` builds the exe, and `tools/package-msix.ps1` packs it into the MSIX for the
   Microsoft Store.
 - **Linux:** [flatpak/README.md](flatpak/README.md) covers building, running and linting the Flatpak.
+- **macOS:** `npx tauri build --target aarch64-apple-darwin --bundles app` builds the app. The release signs it ad hoc,
+  and its cask in [emersio/homebrew-tap](https://github.com/emersio/homebrew-tap) installs it.
 
-A version tag runs `.github/workflows/release.yml`, which builds both and publishes the Flatpak on GitHub Releases. The
-version lives in `package.json`, and each release needs a matching `<release>` entry in the Flatpak metainfo.
+A version tag runs `.github/workflows/release.yml`, which builds all three and publishes the Flatpak on GitHub
+Releases. It checks that the macOS app installs and opens, adds it to the same release as `WenPad_x.y.z_macos.zip`, and
+updates the cask. The version lives in `package.json`, and each release needs a matching `<release>` entry in the
+Flatpak metainfo.
 
 ### Layout
 
