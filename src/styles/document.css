@@ -96,11 +96,58 @@
   max-width: 100%;
   height: auto;
 }
-/* Mermaid writes a Wardley map's anchor and stage lines in black and drops its own styles there. */
-.preview-diagram .wardley-node-label[fill="#000"] {
-  fill: var(--ink);
+.preview-diagram [class*="section-edge"] {
+  stroke: var(--accent);
 }
-.preview-diagram .wardley-stages line {
+.preview-diagram [class*="bar-plot"] rect {
+  fill-opacity: 0.5;
+}
+.preview-diagram .radarCurve-0,
+.preview-diagram .radarLegendBox-0,
+.preview-diagram .radarCurve-8,
+.preview-diagram .radarLegendBox-8 {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.preview-diagram .radarCurve-1,
+.preview-diagram .radarLegendBox-1,
+.preview-diagram .radarCurve-9,
+.preview-diagram .radarLegendBox-9 {
+  fill: var(--syntax-keyword);
+  stroke: var(--syntax-keyword);
+}
+.preview-diagram .radarCurve-2,
+.preview-diagram .radarLegendBox-2,
+.preview-diagram .radarCurve-10,
+.preview-diagram .radarLegendBox-10 {
+  fill: var(--syntax-string);
+  stroke: var(--syntax-string);
+}
+.preview-diagram .radarCurve-3,
+.preview-diagram .radarLegendBox-3,
+.preview-diagram .radarCurve-11,
+.preview-diagram .radarLegendBox-11 {
+  fill: var(--syntax-url);
+  stroke: var(--syntax-url);
+}
+.preview-diagram .radarCurve-4,
+.preview-diagram .radarLegendBox-4 {
+  fill: var(--syntax-number);
+  stroke: var(--syntax-number);
+}
+.preview-diagram .radarCurve-5,
+.preview-diagram .radarLegendBox-5 {
+  fill: var(--danger);
+  stroke: var(--danger);
+}
+.preview-diagram .radarCurve-6,
+.preview-diagram .radarLegendBox-6 {
+  fill: var(--syntax-comment);
+  stroke: var(--syntax-comment);
+}
+.preview-diagram .radarCurve-7,
+.preview-diagram .radarLegendBox-7 {
+  fill: var(--muted);
   stroke: var(--muted);
 }
 .preview-embed-note {
