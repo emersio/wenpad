@@ -161,6 +161,8 @@ for (const [dir, entry] of Object.entries(lock.packages)) {
   if (!text) throw Error(`${name} has no license file.`);
   const id = ids.find(choice => says(choice, text)) ?? ids.join(' OR ');
   npm.push([`${name} — ${terms[id]?.name ?? id}`, text]);
+  const bundled = join(dir, 'THIRD_PARTY_NOTICES');
+  if (existsSync(bundled)) npm.push([`${name} — third-party notices`, clean(readFileSync(bundled, 'utf8'))]);
 }
 
 const loader = crateNamed('webview2-com-sys');

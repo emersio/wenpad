@@ -14,9 +14,9 @@ export default defineConfig(() => {
     },
     build: {
       outDir: 'dist-desktop',
-      // Mermaid's on-demand diagram engines (ELK layout, its grammar parser) are third-party chunks
-      // of up to about 1.5 MB that load only when a diagram needs them.
-      chunkSizeWarningLimit: 1500,
+      // Mermaid's math and ELK layout engines are third-party chunks of up to about 1.9 MB that load only when a diagram
+      // needs them.
+      chunkSizeWarningLimit: 1900,
       rolldownOptions: { input: 'src/native/index.html' },
     },
     test: {

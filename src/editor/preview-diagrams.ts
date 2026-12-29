@@ -1,10 +1,15 @@
+import elkLayouts from '@mermaid-js/layout-elk';
+import handDrawn from '@mermaid-js/plugin-hand-drawn';
+import math from '@mermaid-js/plugin-math';
 import mermaid from 'mermaid';
+const plugins = mermaid.registerPlugins([elkLayouts, handDrawn, math]);
 let next = 0;
 /** Pie slices, git branches, plots, radar curves and Venn sets take these in turn. */
 const series = ['--accent', '--syntax-keyword', '--syntax-string', '--syntax-url', '--syntax-number', '--danger',
   '--syntax-comment', '--muted'];
 /** Replace each diagram's source with Mermaid's SVG; a diagram Mermaid cannot parse keeps its source. */
 export async function renderDiagrams(figures: HTMLElement[]) {
+  await plugins;
   // Preview can close while this module loads; a detached figure has no colors to read.
   if (!figures[0].isConnected) return;
   const palette = getComputedStyle(figures[0]), color = (name: string) => palette.getPropertyValue(name);
@@ -14,11 +19,8 @@ export async function renderDiagrams(figures: HTMLElement[]) {
     securityLevel: 'strict',
     suppressErrorRendering: true,
     theme: 'base',
-    themeCSS: `
-      [class*="section-edge"] { stroke: ${color('--accent')}; }
-      [class*="bar-plot"] rect { fill-opacity: .5; }
-      ${fills.map((fill, i) => `.radarCurve-${i}, .radarLegendBox-${i} { fill: ${fill}; stroke: ${fill}; }`).join('')}`,
     themeVariables: {
+      fontFamily: palette.fontFamily,
       background: color('--surface'),
       tertiaryColor: color('--surface'),
       primaryColor: color('--code'),
@@ -31,11 +33,12 @@ export async function renderDiagrams(figures: HTMLElement[]) {
       noteBkgColor: color('--warm'),
       noteBorderColor: color('--line'),
       rowOdd: color('--surface'),
+      erMarkerFill: color('--surface'),
       doneTaskBkgColor: color('--warm'),
       activeTaskBkgColor: color('--selected'),
       critBkgColor: color('--removed'),
       critBorderColor: color('--danger'),
-      branchLabelColor: color('--action-ink'),
+      critTextColor: color('--ink'),
       pieSectionTextColor: color('--action-ink'),
       pieOpacity: '1',
       taskTextClickableColor: color('--ink'),
@@ -68,7 +71,8 @@ export async function renderDiagrams(figures: HTMLElement[]) {
         blockFillColor: color('--code'),
       },
       ...Object.fromEntries(fills.flatMap((fill, i) =>
-        [['pie' + (i + 1), fill], ['venn' + (i + 1), fill], ['git' + i, fill], ['cScale' + i, color('--line')]])),
+        [['pie' + (i + 1), fill], ['venn' + (i + 1), fill], ['git' + i, fill], ['gitBranchLabel' + i, color('--action-ink')],
+          ['cScale' + i, color('--line')]])),
       useGradient: false,
       dropShadow: 'none',
     },
