@@ -78,7 +78,7 @@ pub fn init(folder: &Path, leave_out: &[String]) -> Result<(), git2::Error> {
         }
         std::fs::write(&file, text).map_err(|error| git2::Error::from_str(&error.to_string()))?;
     }
-    Repository::init_opts(folder, RepositoryInitOptions::new().initial_head(&branch))?;
+    Repository::init_opts(folder, RepositoryInitOptions::new().initial_head(&branch)?)?;
     Ok(())
 }
 

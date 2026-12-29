@@ -28,7 +28,6 @@ pub fn folder() -> PathBuf {
             git2::ConfigLevel::System,
             git2::ConfigLevel::XDG,
             git2::ConfigLevel::Global,
-            git2::ConfigLevel::ProgramData,
         ] {
             unsafe { git2::opts::set_search_path(level, empty.as_path()).unwrap() };
         }
