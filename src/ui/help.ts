@@ -199,6 +199,11 @@ export function gettingStarted() {
 }
 /** Every release, newest first: its name, its date and its changes. */
 const releases: [name: string, date: string, changes: string[]][] = [
+  ['WenPad 1.2.1', '1 January 2027', [
+    'On Linux, WenPad opens again. Since 1.0.2, the Flatpak closed as soon as it started.',
+    "On the Microsoft Store, WenPad's publisher name is now emersio.",
+    'Updated libraries, among them the ones behind diagrams and git.',
+  ]],
   ['WenPad 1.2.0', '23 December 2026', [
     'WenPad now runs on Macs with Apple Silicon, on macOS 14 or later, installed with Homebrew. '
       + 'This is its first Mac version, so please report anything that looks or works wrong.',
