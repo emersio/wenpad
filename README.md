@@ -68,13 +68,13 @@ hand-written attributions are kept in `tools/notices-preface.txt`.
 - **Windows:** `npm run tauri build` builds the exe, and `tools/package-msix.ps1` packs it into the MSIX for the
   Microsoft Store.
 - **Linux:** [flatpak/README.md](flatpak/README.md) covers building, running and linting the Flatpak.
-- **macOS:** `npx tauri build --target aarch64-apple-darwin --bundles app` builds the app. The release signs it ad hoc,
+- **macOS:** `npx tauri build --target aarch64-apple-darwin --bundles app` builds the app. GitHub signs it ad hoc,
   and its cask in [emersio/homebrew-tap](https://github.com/emersio/homebrew-tap) installs it.
 
-A version tag runs `.github/workflows/release.yml`, which builds all three and publishes the Flatpak on GitHub
-Releases. It checks that the macOS app installs and opens, adds it to the same release as `WenPad_x.y.z_macos.zip`, and
-updates the cask. The version lives in `package.json`, and each release needs a matching `<release>` entry in the
-Flatpak metainfo.
+The pull request that raises the version builds all three, in `windows.yml`, `flatpak.yml` and `macos.yml`, and opens
+each one. A version tag then runs `.github/workflows/publish.yml`, which publishes the Flatpak built from the same code
+on GitHub Releases, adds the macOS app as `WenPad_x.y.z_macos.zip`, and updates the cask. The version lives in
+`package.json`, and each release needs a matching `<release>` entry in the Flatpak metainfo.
 
 ### Layout
 
